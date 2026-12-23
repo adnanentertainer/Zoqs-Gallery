@@ -176,7 +176,7 @@ export default async function ProductPage({
     name: product.name,
     description: product.description,
     image: product.images,
-    sku: product.id,
+    sku: product.sku,
     brand: { "@type": "Brand", name: siteConfig.name },
     offers: {
       "@type": "Offer",
@@ -261,7 +261,7 @@ export default async function ProductPage({
       />
       <RecentlyViewedTracker slug={product.slug} />
       <MetaPixelViewContentTracker
-        productId={product.id}
+        sku={product.sku}
         productName={product.name}
         price={product.price}
         currency={siteConfig.currency}
