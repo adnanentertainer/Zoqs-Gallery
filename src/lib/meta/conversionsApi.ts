@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { META_PIXEL_ID } from "@/constants/meta";
+import { catalogFields } from "@/lib/meta/catalogFields";
 
 const GRAPH_API_VERSION = "v21.0";
 
@@ -23,7 +24,7 @@ interface PurchaseConversionEventInput {
   orderId: string;
   value: number;
   currency: string;
-  contentIds: string[];
+  skus: string[];
   email?: string;
   phone?: string;
   eventSourceUrl: string;
@@ -45,7 +46,7 @@ export async function sendPurchaseConversionEvent({
   orderId,
   value,
   currency,
-  contentIds,
+  skus,
   email,
   phone,
   eventSourceUrl,
@@ -78,8 +79,7 @@ export async function sendPurchaseConversionEvent({
               custom_data: {
                 value,
                 currency,
-                content_ids: contentIds,
-                content_type: "product",
+                ...catalogFields(skus),
                 order_id: orderId,
               },
             },

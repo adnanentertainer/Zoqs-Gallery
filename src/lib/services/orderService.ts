@@ -212,6 +212,41 @@ export async function getGuestOrderByOrderNumber(
 }
 
 /**
+ * SKUs of the products in an order, for Meta's Purchase events. Order items
+ * only store the product's database id, but Meta's catalogue is keyed by SKU
+ * (see lib/meta/catalogFields.ts).
+ *
+ * Never throws: this is tracking data only, so a failed lookup must not break
+ * checkout or the confirmation page. The Purchase is then sent without
+ * product IDs.
+ */
+export async function getOrderProductSkus(order: Order): Promise<string[]> {
+  const productIds = [
+    ...new Set(
+      order.items
+        .map((item) => item.productId)
+        .filter((id): id is string => id !== null),
+    ),
+  ];
+  if (productIds.length === 0) return [];
+
+  try {
+    const supabase = await getSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("products")
+      .select("sku")
+      .in("id", productIds);
+    if (error) throw error;
+    return (data ?? [])
+      .map((row) => row.sku)
+      .filter((sku): sku is string => !!sku);
+  } catch (error) {
+    console.error("[orderService.getOrderProductSkus] failed:", error);
+    return [];
+  }
+}
+
+/**
  * Public order-tracking lookup: requires the order number AND either the
  * email or phone number on the order, both verified server-side inside the
  * get_order_for_tracking() RPC (never trust a client-side match). Works for

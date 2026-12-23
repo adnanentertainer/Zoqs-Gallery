@@ -262,6 +262,7 @@ export function mapProductRow(
 
   return {
     id: row.id,
+    sku: row.sku ?? undefined,
     slug: row.slug,
     name: row.name,
     categorySlug,

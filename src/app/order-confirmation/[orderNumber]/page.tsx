@@ -6,6 +6,7 @@ import { getServerUser } from "@/lib/auth/getServerUser";
 import {
   getGuestOrderByOrderNumber,
   getOrderByOrderNumber,
+  getOrderProductSkus,
 } from "@/lib/services/orderService";
 
 export const metadata: Metadata = {
@@ -39,10 +40,11 @@ export default async function OrderConfirmationPage({
   if (!order) {
     notFound();
   }
+  const skus = await getOrderProductSkus(order);
 
   return (
     <Container className="py-10">
-      <OrderConfirmation order={order} isGuest={!user} />
+      <OrderConfirmation order={order} skus={skus} isGuest={!user} />
     </Container>
   );
 }

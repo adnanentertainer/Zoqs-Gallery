@@ -4,6 +4,7 @@ import {
   createOrder,
   getGuestOrderByOrderNumber,
   getOrderByOrderNumber,
+  getOrderProductSkus,
 } from "@/lib/services/orderService";
 import { validatePromoCode } from "@/lib/services/promoCodeService";
 import { sendNewOrderNotificationEmail } from "@/lib/email/orderNotification";
@@ -138,6 +139,7 @@ export async function placeOrder(
         : await getOrderByOrderNumber(result.orderNumber);
       if (order) {
         const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://zoqsgallery.com";
+        const skus = await getOrderProductSkus(order);
         await Promise.all([
           sendNewOrderNotificationEmail(order),
           sendNewOrderNotificationWhatsApp(order),
@@ -150,9 +152,7 @@ export async function placeOrder(
             orderId: order.id,
             value: order.total,
             currency: order.currency,
-            contentIds: order.items
-              .map((item) => item.productId)
-              .filter((id): id is string => id !== null),
+            skus,
             email: order.shippingAddress.email || undefined,
             phone: order.shippingAddress.phone,
             eventSourceUrl: `${siteUrl}/checkout`,

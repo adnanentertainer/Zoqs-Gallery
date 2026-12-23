@@ -1,3 +1,5 @@
+import { catalogFields } from "@/lib/meta/catalogFields";
+
 // Thin wrapper around the Meta Pixel's global `fbq` (loaded in
 // src/app/layout.tsx). Every call is a no-op until that script has run, so
 // callers never need to guard for "pixel not loaded yet" themselves.
@@ -15,15 +17,14 @@ function fire(...args: unknown[]) {
 }
 
 export function trackViewContent(params: {
-  contentId: string;
+  sku: string | undefined;
   contentName: string;
   value: number;
   currency: string;
 }) {
   fire("track", "ViewContent", {
-    content_ids: [params.contentId],
+    ...catalogFields([params.sku]),
     content_name: params.contentName,
-    content_type: "product",
     value: params.value,
     currency: params.currency,
   });
@@ -37,31 +38,31 @@ export function trackSearch(params: { searchString: string }) {
 }
 
 export function trackAddToCart(params: {
-  contentId: string;
+  sku: string | undefined;
   contentName: string;
   value: number;
   currency: string;
   quantity: number;
 }) {
   fire("track", "AddToCart", {
-    content_ids: [params.contentId],
+    ...catalogFields([params.sku]),
     content_name: params.contentName,
-    content_type: "product",
     value: params.value,
     currency: params.currency,
-    contents: [{ id: params.contentId, quantity: params.quantity }],
+    ...(params.sku && {
+      contents: [{ id: params.sku, quantity: params.quantity }],
+    }),
   });
 }
 
 export function trackInitiateCheckout(params: {
-  contentIds: string[];
+  skus: (string | undefined)[];
   value: number;
   currency: string;
   numItems: number;
 }) {
   fire("track", "InitiateCheckout", {
-    content_ids: params.contentIds,
-    content_type: "product",
+    ...catalogFields(params.skus),
     value: params.value,
     currency: params.currency,
     num_items: params.numItems,
@@ -100,7 +101,7 @@ export function trackContact() {
 }
 
 export function trackPurchase(params: {
-  contentIds: string[];
+  skus: string[];
   value: number;
   currency: string;
   orderId: string;
@@ -117,8 +118,7 @@ export function trackPurchase(params: {
     "track",
     "Purchase",
     {
-      content_ids: params.contentIds,
-      content_type: "product",
+      ...catalogFields(params.skus),
       value: params.value,
       currency: params.currency,
       order_id: params.orderId,
