@@ -21,9 +21,12 @@ const RECEIPT_PAYMENT_METHODS: Order["paymentMethod"][] = [
 
 export function OrderConfirmation({
   order,
+  skus,
   isGuest = false,
 }: {
   order: Order;
+  /** SKUs of the ordered products, for the Meta Purchase event only. */
+  skus: string[];
   isGuest?: boolean;
 }) {
   const paymentMethod = PAYMENT_METHODS.find(
@@ -48,9 +51,7 @@ export function OrderConfirmation({
         orderNumber={order.orderNumber}
         value={order.total}
         currency={order.currency}
-        contentIds={order.items
-          .map((item) => item.productId)
-          .filter((id): id is string => id !== null)}
+        skus={skus}
         email={order.shippingAddress.email || undefined}
         phone={order.shippingAddress.phone}
       />

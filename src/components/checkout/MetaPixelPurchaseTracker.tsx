@@ -12,7 +12,7 @@ export function MetaPixelPurchaseTracker({
   orderNumber,
   value,
   currency,
-  contentIds,
+  skus,
   email,
   phone,
 }: {
@@ -20,7 +20,7 @@ export function MetaPixelPurchaseTracker({
   orderNumber: string;
   value: number;
   currency: string;
-  contentIds: string[];
+  skus: string[];
   email?: string;
   phone?: string;
 }) {
@@ -32,12 +32,12 @@ export function MetaPixelPurchaseTracker({
       eventId: orderNumber,
       value,
       currency,
-      contentIds,
+      skus,
       email,
       phone,
     });
     window.localStorage.setItem(dedupeKey, "1");
-  }, [orderId, orderNumber, value, currency, contentIds, email, phone]);
+  }, [orderId, orderNumber, value, currency, skus, email, phone]);
 
   return null;
 }

@@ -101,7 +101,7 @@ export function CheckoutForm({
     if (hasTrackedCheckout.current || cart.lineItems.length === 0) return;
     hasTrackedCheckout.current = true;
     trackInitiateCheckout({
-      contentIds: cart.lineItems.map((item) => item.product.id),
+      skus: cart.lineItems.map((item) => item.product.sku),
       value: cart.subtotal,
       currency: siteConfig.currency,
       numItems: cart.totalQuantity,
