@@ -12,6 +12,7 @@ import {
   DEFAULT_COLOR_THEME_SCHEDULE,
 } from "@/types/colorTheme";
 import { DEFAULT_LAYOUT_TEMPLATE } from "@/types/layoutTemplate";
+import { DEFAULT_MEHNDI_LOOK_SETTINGS } from "@/types/mehndiLook";
 
 // Mirrors the site_settings rows seeded by scripts/seed.ts. Used as the mock
 // fallback so getSiteSetting() behaves identically whether or not Supabase is
@@ -38,6 +39,7 @@ const MOCK_SETTINGS: Record<string, unknown> = {
   color_theme: DEFAULT_COLOR_THEME_ID,
   color_theme_schedule: DEFAULT_COLOR_THEME_SCHEDULE,
   layout_template: DEFAULT_LAYOUT_TEMPLATE,
+  mehndi_look: DEFAULT_MEHNDI_LOOK_SETTINGS,
 };
 
 // This is a public, admin-managed setting read on nearly every page (festival
