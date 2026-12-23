@@ -6,19 +6,19 @@ import { trackViewContent } from "@/lib/metaPixel";
 // Renders nothing — just fires the Meta Pixel ViewContent event once per
 // product page load, mirroring RecentlyViewedTracker's pattern.
 export function MetaPixelViewContentTracker({
-  productId,
+  sku,
   productName,
   price,
   currency,
 }: {
-  productId: string;
+  sku: string | undefined;
   productName: string;
   price: number;
   currency: string;
 }) {
   useEffect(() => {
-    trackViewContent({ contentId: productId, contentName: productName, value: price, currency });
-  }, [productId, productName, price, currency]);
+    trackViewContent({ sku, contentName: productName, value: price, currency });
+  }, [sku, productName, price, currency]);
 
   return null;
 }
