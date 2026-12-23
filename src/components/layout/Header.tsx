@@ -29,16 +29,24 @@ interface HeaderProps {
    * favourites toggle, so either can be on while the other is off. The page
    * itself (/wedding-collection) stays reachable directly regardless. */
   weddingCollectionEnabled: boolean;
+  /** Hides the "Mehndi Look" nav link while the page is closed in Admin →
+   * Mehndi Look. */
+  mehndiLookEnabled: boolean;
 }
 
-export function Header({ weddingCollectionEnabled }: HeaderProps) {
+export function Header({
+  weddingCollectionEnabled,
+  mehndiLookEnabled,
+}: HeaderProps) {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const cart = useCart();
   const wishlist = useWishlist();
   const pathname = usePathname();
-  const visibleNavLinks = weddingCollectionEnabled
-    ? mainNavLinks
-    : mainNavLinks.filter((link) => link.href !== "/wedding-collection");
+  const visibleNavLinks = mainNavLinks.filter(
+    (link) =>
+      (weddingCollectionEnabled || link.href !== "/wedding-collection") &&
+      (mehndiLookEnabled || link.href !== "/mehndi-look"),
+  );
 
   // Clicking "Home" while already on the home page is otherwise a no-op --
   // Next.js doesn't re-navigate to the current route. Scroll to top instead,
@@ -82,7 +90,7 @@ export function Header({ weddingCollectionEnabled }: HeaderProps) {
 
             <nav
               aria-label="Main navigation"
-              className="hidden items-center gap-5 xl:flex"
+              className="hidden items-center gap-3 xl:flex"
             >
               {visibleNavLinks.map((link) => {
                 const isWeddingLink = link.href === "/wedding-collection";
@@ -168,6 +176,7 @@ export function Header({ weddingCollectionEnabled }: HeaderProps) {
         isOpen={isMobileNavOpen}
         onClose={() => setIsMobileNavOpen(false)}
         weddingCollectionEnabled={weddingCollectionEnabled}
+        mehndiLookEnabled={mehndiLookEnabled}
       />
       <CartDrawer />
     </>
