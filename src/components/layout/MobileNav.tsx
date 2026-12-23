@@ -17,6 +17,8 @@ interface MobileNavProps {
   /** Hides the "Wedding Collection" link when its own "Show in navigation"
    * checkbox is off in Admin → Settings — see Header's identical prop. */
   weddingCollectionEnabled: boolean;
+  /** Hides the "Mehndi Look" link while the page is closed — see Header. */
+  mehndiLookEnabled: boolean;
 }
 
 const navLinkStyles =
@@ -26,13 +28,16 @@ export function MobileNav({
   isOpen,
   onClose,
   weddingCollectionEnabled,
+  mehndiLookEnabled,
 }: MobileNavProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const { isAuthenticated } = useAuth();
   const pathname = usePathname();
-  const visibleNavLinks = weddingCollectionEnabled
-    ? mobileNavLinks
-    : mobileNavLinks.filter((link) => link.href !== "/wedding-collection");
+  const visibleNavLinks = mobileNavLinks.filter(
+    (link) =>
+      (weddingCollectionEnabled || link.href !== "/wedding-collection") &&
+      (mehndiLookEnabled || link.href !== "/mehndi-look"),
+  );
 
   // Clicking "Home" while already on the home page is otherwise a no-op --
   // scroll to top instead, same as the desktop header nav.
