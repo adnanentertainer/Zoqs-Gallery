@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getProducts } from "@/lib/services/productService";
 import { getCategories } from "@/lib/services/categoryService";
+import { getMehndiLookSettings } from "@/lib/services/mehndiLookService";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
@@ -23,9 +24,10 @@ const staticRoutes: MetadataRoute.Sitemap = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories] = await Promise.all([
+  const [products, categories, mehndiLook] = await Promise.all([
     getProducts(),
     getCategories(),
+    getMehndiLookSettings(),
   ]);
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
@@ -46,5 +48,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  return [...staticRoutes, ...productRoutes, ...categoryRoutes];
+  const lookRoutes: MetadataRoute.Sitemap = mehndiLook.enabled
+    ? [
+        {
+          url: `${baseUrl}/mehndi-look`,
+          changeFrequency: "weekly",
+          priority: 0.8,
+        },
+      ]
+    : [];
+
+  return [...staticRoutes, ...lookRoutes, ...productRoutes, ...categoryRoutes];
 }
