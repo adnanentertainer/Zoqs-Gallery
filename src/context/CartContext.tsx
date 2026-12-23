@@ -405,7 +405,7 @@ export function CartProvider({
         selectedVariants,
       });
       trackAddToCart({
-        contentId: product.id,
+        sku: product.sku,
         contentName: product.name,
         value: getVariantUnitPrice(product, selectedVariants),
         currency: siteConfig.currency,
