@@ -17,13 +17,13 @@ function fire(...args: unknown[]) {
 }
 
 export function trackViewContent(params: {
-  sku: string | undefined;
+  skus: (string | undefined)[];
   contentName: string;
   value: number;
   currency: string;
 }) {
   fire("track", "ViewContent", {
-    ...catalogFields([params.sku]),
+    ...catalogFields(params.skus),
     content_name: params.contentName,
     value: params.value,
     currency: params.currency,
