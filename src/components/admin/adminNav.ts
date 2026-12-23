@@ -17,6 +17,7 @@ import {
   Ticket,
   Megaphone,
   Gift,
+  Gem,
   MessageCircle,
   Palette,
   LayoutTemplate,
@@ -41,6 +42,7 @@ export const adminNavItems: AdminNavItem[] = [
   { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
   { label: "Promo Codes", href: "/admin/promo-codes", icon: Ticket },
   { label: "Promo Banners", href: "/admin/promo-banners", icon: Megaphone },
+  { label: "Mehndi Look", href: "/admin/mehndi-look", icon: Gem },
   ...(SOCIAL_ENGAGEMENT_CAMPAIGNS_ENABLED
     ? [
         {

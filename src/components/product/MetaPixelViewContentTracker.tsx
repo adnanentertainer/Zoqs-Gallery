@@ -17,7 +17,12 @@ export function MetaPixelViewContentTracker({
   currency: string;
 }) {
   useEffect(() => {
-    trackViewContent({ sku, contentName: productName, value: price, currency });
+    trackViewContent({
+      skus: [sku],
+      contentName: productName,
+      value: price,
+      currency,
+    });
   }, [sku, productName, price, currency]);
 
   return null;
