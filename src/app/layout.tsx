@@ -20,6 +20,7 @@ import { getBlessedFridayOffer } from "@/lib/services/blessedFridayOfferService"
 import { getSaleOffer } from "@/lib/services/saleOfferService";
 import { isSaleActive } from "@/lib/checkout/sale";
 import { getWeddingPromotionSettings } from "@/lib/services/weddingPromotionService";
+import { getMehndiLookSettings } from "@/lib/services/mehndiLookService";
 import { getActiveColorTheme } from "@/lib/services/colorThemeService";
 import { META_PIXEL_ID } from "@/constants/meta";
 import { safeJsonLd } from "@/lib/utils";
@@ -115,6 +116,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     blessedFridayOffer,
     saleOffer,
     weddingPromotion,
+    mehndiLook,
     colorTheme,
   ] = await Promise.all([
     getShippingSettings(),
@@ -122,6 +124,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     getBlessedFridayOffer(),
     getSaleOffer(),
     getWeddingPromotionSettings(),
+    getMehndiLookSettings(),
     getActiveColorTheme(),
   ]);
 
@@ -182,6 +185,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                   <AnnouncementBar />
                   <Header
                     weddingCollectionEnabled={weddingPromotion.showInNav}
+                    mehndiLookEnabled={mehndiLook.enabled}
                   />
                   <main className="flex flex-1 flex-col">{children}</main>
                   <Footer />
