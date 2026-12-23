@@ -92,6 +92,9 @@ export interface ProductVariantGroup {
 
 export interface Product {
   id: string;
+  /** Matches g:id in /product-feed.xml, so it's the ID the Meta Pixel must
+   * send. Undefined when the product has none set in admin. */
+  sku?: string;
   slug: string;
   name: string;
   categorySlug: string;
