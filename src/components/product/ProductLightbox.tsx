@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { cn } from "@/lib/utils";
@@ -160,10 +160,10 @@ export function ProductLightbox({
               height: `${zoom * 100}%`,
             }}
           >
-            <Image
+            <ProductPhoto
+              shimmer={false}
               src={images[activeIndex]}
               alt={`${productName} — image ${activeIndex + 1} of ${images.length}`}
-              fill
               sizes="92vw"
               className="object-contain"
               preload={isOpen}

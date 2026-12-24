@@ -1,12 +1,12 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import Link from "next/link";
 import { X, ShoppingBag } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { Heading, Text } from "@/components/ui/Typography";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { categoryLabel, cn, formatPrice } from "@/lib/utils";
@@ -95,10 +95,9 @@ export function QuickViewModal({ product, onClose }: QuickViewModalProps) {
         </button>
 
         <div className="relative aspect-[3/4] w-full shrink-0 bg-beige sm:w-1/2">
-          <Image
+          <ProductPhoto
             src={product.images[0]}
             alt={product.name}
-            fill
             sizes="(max-width: 640px) 100vw, 50vw"
             className={!inStock ? "object-cover opacity-60" : "object-cover"}
           />

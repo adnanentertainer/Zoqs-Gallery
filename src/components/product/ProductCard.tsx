@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -8,6 +7,7 @@ import { Eye, ShoppingBag } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { WishlistButton } from "@/components/wishlist/WishlistButton";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { QuickViewModal } from "@/components/product/QuickViewModal";
 import { categoryLabel, cn, formatPrice } from "@/lib/utils";
 import { getDefaultVariantSelections } from "@/lib/cart";
@@ -98,10 +98,9 @@ export function ProductCard({ product }: ProductCardProps) {
         onMouseEnter={() => setHasHoveredOnce(true)}
         className="relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-beige shadow-sm transition-shadow duration-300 group-hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
       >
-        <Image
+        <ProductPhoto
           src={primaryImage}
           alt={product.name}
-          fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           loading="lazy"
           className={cn(
@@ -111,11 +110,12 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         />
         {hasHoveredOnce && (
-          <Image
+          <ProductPhoto
             src={secondaryImage}
             alt=""
             aria-hidden="true"
-            fill
+            shimmer={false}
+            loaderClassName="opacity-0 group-hover:opacity-100"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className={cn(
               "object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100",
