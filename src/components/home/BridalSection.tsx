@@ -36,6 +36,8 @@ export function BridalSection({
   if (layout === "minimalCta") return <BridalMinimalCta />;
   if (layout === "arch") return <BridalArch imageUrl={imageUrl} />;
   if (layout === "invitation") return <BridalInvitation imageUrl={imageUrl} />;
+  if (layout === "medallion") return <BridalMedallion imageUrl={imageUrl} />;
+  if (layout === "cinema") return <BridalCinema imageUrl={imageUrl} />;
   return <BridalClassic imageUrl={imageUrl} />;
 }
 
@@ -474,5 +476,93 @@ function InvitationDivider() {
       <span className="h-2 w-2 rotate-45 border border-gold" />
       <span className="h-px w-12 bg-gold/60 sm:w-20" />
     </span>
+  );
+}
+
+function BridalMedallion({ imageUrl }: { imageUrl?: string }) {
+  return (
+    <section className="relative overflow-hidden bg-secondary">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--color-gold)_22%,transparent),transparent_50%)]"
+      />
+      <Container className="relative flex flex-col items-center gap-14 py-16 text-center sm:py-20">
+        <div className="relative w-56 sm:w-72 lg:w-80">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2.5 rounded-full border-2 border-gold"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-5 rounded-full border border-gold/60"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-8 rounded-full border border-dashed border-gold/50"
+          />
+          <div className="relative aspect-square w-full overflow-hidden rounded-full bg-beige shadow-xl">
+            <Image
+              src={imageUrl || bridalBannerImage}
+              alt={defaultBridalImageAlt}
+              fill
+              loading="lazy"
+              sizes="(max-width: 640px) 224px, 320px"
+              className="object-cover [object-position:50%_20%]"
+            />
+          </div>
+        </div>
+        <BridalLightCopy />
+      </Container>
+    </section>
+  );
+}
+
+function BridalCinema({ imageUrl }: { imageUrl?: string }) {
+  return (
+    <section className="bg-secondary pb-12 sm:pb-16">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-primary sm:aspect-[21/9]">
+        <Image
+          src={imageUrl || bridalBannerImage}
+          alt={defaultBridalImageAlt}
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className="object-cover [object-position:50%_25%]"
+        />
+      </div>
+      <Container className="relative -mt-12 flex justify-center sm:-mt-16">
+        <div className="flex w-full max-w-3xl flex-col items-center rounded-2xl border-t-4 border-gold bg-white px-5 py-9 text-center shadow-[0_25px_60px_-20px_rgba(31,31,31,0.4)] sm:px-12 sm:py-12">
+          <BridalLightCopy />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** Centered bridal text for light backgrounds. */
+function BridalLightCopy() {
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <span className="font-body text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+        Bridal Collection
+      </span>
+      <Heading variant="h2" as="h2" className="max-w-xl">
+        Made for Your Most Beautiful Moments
+      </Heading>
+      <Text variant="bodyLg" className="max-w-md text-muted">
+        Discover elegant bridal jewellery designed for unforgettable
+        celebrations.
+      </Text>
+      <Link
+        href="/category/bridal-jewellery"
+        className={buttonVariants("gold", "lg", "group")}
+      >
+        Explore Bridal
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      </Link>
+    </div>
   );
 }

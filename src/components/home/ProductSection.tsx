@@ -178,6 +178,38 @@ export function ProductSection({
         </div>
       )}
 
+      {layout === "velvet" && (
+        <div className="rounded-3xl bg-primary bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--color-gold)_40%,transparent),transparent_60%)] p-3 shadow-xl sm:p-6 lg:p-8">
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 pt-1 sm:gap-5">
+            {products.map((product) => (
+              <div
+                key={product.id}
+                className="w-[66%] shrink-0 snap-start rounded-3xl bg-white p-2.5 pb-4 ring-1 ring-gold/50 sm:w-[38%] lg:w-[23.5%]"
+              >
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {layout === "centrepiece" && products[0] && (
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+          {products.map((product, index) =>
+            index === 0 ? (
+              <div
+                key={product.id}
+                className="col-span-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+              >
+                <ProductCentrepiece product={product} />
+              </div>
+            ) : (
+              <ProductCard key={product.id} product={product} />
+            ),
+          )}
+        </div>
+      )}
+
       {layout === "jewelBox" && products[0] && (
         <div className="rounded-3xl border border-gold/50 bg-white p-1.5 shadow-sm sm:p-2">
           <div className="flex flex-col gap-6 rounded-[1.1rem] border border-gold/25 bg-[radial-gradient(circle_at_20%_0%,color-mix(in_oklab,var(--color-gold)_14%,transparent),transparent_60%)] p-4 sm:p-6 lg:flex-row lg:gap-8 lg:p-8">
@@ -417,6 +449,44 @@ function ProductJewelBoxFeature({ product }: { product: Product }) {
           className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
           aria-hidden="true"
         />
+      </span>
+    </Link>
+  );
+}
+
+/** The large middle piece of the "centrepiece" product layout. Fills the
+ * height of the two rows of cards beside it on desktop. */
+function ProductCentrepiece({ product }: { product: Product }) {
+  const [primaryImage] = product.images;
+  return (
+    <Link
+      href={`/product/${product.slug}`}
+      className="group flex h-full flex-col rounded-3xl border border-gold/60 bg-white p-2 text-center shadow-sm transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+    >
+      <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl bg-beige lg:aspect-auto lg:min-h-0 lg:flex-1">
+        <Image
+          src={primaryImage}
+          alt={product.name}
+          fill
+          sizes="(max-width: 1024px) 100vw, 620px"
+          loading="lazy"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </span>
+      <span className="flex flex-col items-center gap-2 px-4 py-5">
+        <span className="line-clamp-2 font-heading text-xl font-semibold text-primary transition-colors group-hover:text-gold sm:text-2xl">
+          {product.name}
+        </span>
+        <span className="font-body text-base font-semibold text-primary">
+          {isInStock(product) ? formatPrice(product.price) : "Sold out"}
+        </span>
+        <span className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.1em] text-gold">
+          View This Piece
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
       </span>
     </Link>
   );

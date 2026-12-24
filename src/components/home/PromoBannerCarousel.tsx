@@ -689,6 +689,97 @@ function SlideVoucher({ banner }: { banner: PromoBanner }) {
   );
 }
 
+/** Cameo Oval: light banner, photo in a gold-ringed oval. */
+function SlideCameo({ banner }: { banner: PromoBanner }) {
+  const photo = banner.bannerImageUrl || banner.backgroundImageUrl;
+  return (
+    <div className="relative overflow-hidden border-y border-gold/40 bg-beige">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,color-mix(in_oklab,var(--color-secondary)_90%,transparent),transparent_60%)]"
+      />
+      <div className="relative mx-auto flex w-full max-w-5xl items-center justify-between gap-6 px-5 pb-10 pt-7 sm:gap-12 sm:px-16 sm:pb-12 sm:pt-10">
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-2 sm:gap-3">
+          <PromoTextLabel text={banner.promoText} light={false} />
+          <h2 className="font-heading text-xl font-semibold text-primary sm:text-3xl lg:text-4xl">
+            {banner.title}
+          </h2>
+          {banner.subtitle && (
+            <p className="max-w-md font-body text-xs text-primary/80 sm:text-base">
+              {banner.subtitle}
+            </p>
+          )}
+          <PromoCodeBadge code={banner.promoCode} light={false} />
+          <div className="mt-1">
+            <CtaButton banner={banner} size="md" />
+          </div>
+        </div>
+        {photo && (
+          <div className="w-[clamp(104px,27vw,220px)] shrink-0 rounded-[50%] border border-gold p-1.5 sm:p-2.5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[50%] bg-secondary shadow-lg">
+              <Image
+                src={photo}
+                alt=""
+                fill
+                sizes="(max-width: 815px) 27vw, 220px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Frosted Glass: photo across the whole banner, offer on a glass card. The
+ * card's own dark tint keeps the text readable on any photo. */
+function SlideGlass({ banner }: { banner: PromoBanner }) {
+  const photo = banner.backgroundImageUrl || banner.bannerImageUrl;
+  return (
+    <div className="relative overflow-hidden bg-primary">
+      {photo ? (
+        <Image
+          src={photo}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      ) : (
+        <RadialGradientBackdrop />
+      )}
+      <div className="relative mx-auto flex w-full max-w-6xl justify-center px-4 pb-10 pt-8 sm:justify-start sm:px-16 sm:py-14">
+        <div className="flex w-full max-w-md flex-col items-center gap-3 rounded-3xl border border-white/40 bg-primary/75 px-5 py-6 text-center shadow-[0_20px_45px_-15px_rgba(0,0,0,0.6)] backdrop-blur-md sm:items-start sm:px-9 sm:py-9 sm:text-left">
+          {banner.promoText && (
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              {banner.promoText}
+            </span>
+          )}
+          <h2 className="font-heading text-xl font-semibold text-white sm:text-3xl">
+            {banner.title}
+          </h2>
+          {banner.subtitle && (
+            <p className="font-body text-xs text-white/90 sm:text-base">
+              {banner.subtitle}
+            </p>
+          )}
+          {banner.promoCode && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-white/60 px-4 py-1.5 font-body text-sm text-white">
+              <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+              Use code
+              <span className="font-semibold tracking-wide">
+                {banner.promoCode}
+              </span>
+            </span>
+          )}
+          <CtaButton banner={banner} size="md" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Slide({
   banner,
   layout,
@@ -725,6 +816,10 @@ function Slide({
       return <SlideArch banner={banner} />;
     case "voucher":
       return <SlideVoucher banner={banner} />;
+    case "cameo":
+      return <SlideCameo banner={banner} />;
+    case "glass":
+      return <SlideGlass banner={banner} />;
     default:
       return <SlideClassic banner={banner} />;
   }
@@ -749,6 +844,15 @@ export function PromoBannerCarousel({
     return () => clearInterval(interval);
   }, [banners.length]);
 
+  // "cameo" is the one light banner, so its controls need dark colours.
+  const controls =
+    layout === "cameo"
+      ? {
+          arrow: "bg-primary/10 text-primary hover:bg-primary/20",
+          dot: "bg-primary/30",
+        }
+      : { arrow: "bg-white/20 text-white hover:bg-white/30", dot: "bg-white/50" };
+
   if (banners.length === 1) {
     return <Slide banner={banners[0]} layout={layout} />;
   }
@@ -769,7 +873,10 @@ export function PromoBannerCarousel({
         onClick={() =>
           setActiveIndex((prev) => (prev - 1 + banners.length) % banners.length)
         }
-        className="absolute left-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/20 p-2 text-white transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:block"
+        className={cn(
+          "absolute left-2 top-1/2 hidden -translate-y-1/2 rounded-full p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:block",
+          controls.arrow,
+        )}
       >
         <ChevronLeft className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -777,7 +884,10 @@ export function PromoBannerCarousel({
         type="button"
         aria-label="Next promotion"
         onClick={() => setActiveIndex((prev) => (prev + 1) % banners.length)}
-        className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-white/20 p-2 text-white transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:block"
+        className={cn(
+          "absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:block",
+          controls.arrow,
+        )}
       >
         <ChevronRight className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -792,7 +902,7 @@ export function PromoBannerCarousel({
             onClick={() => setActiveIndex(index)}
             className={cn(
               "h-2 w-2 rounded-full transition-all",
-              index === activeIndex ? "w-5 bg-gold" : "bg-white/50",
+              index === activeIndex ? "w-5 bg-gold" : controls.dot,
             )}
           />
         ))}

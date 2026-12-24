@@ -11,7 +11,9 @@ export type HeroLayoutId =
   | "duo"
   | "overlay"
   | "arch"
-  | "triptych";
+  | "triptych"
+  | "cameo"
+  | "collage";
 export type PromoBannerLayoutId =
   | "classic"
   | "splitReverse"
@@ -27,7 +29,9 @@ export type PromoBannerLayoutId =
   | "layered"
   | "minimalText"
   | "arch"
-  | "voucher";
+  | "voucher"
+  | "cameo"
+  | "glass";
 export type CategoryLayoutId =
   | "grid"
   | "row"
@@ -41,7 +45,9 @@ export type CategoryLayoutId =
   | "numbered"
   | "quad"
   | "arches"
-  | "bento";
+  | "bento"
+  | "panels"
+  | "plaques";
 export type ProductLayoutId =
   | "grid"
   | "carousel"
@@ -54,7 +60,9 @@ export type ProductLayoutId =
   | "banner"
   | "wide"
   | "lookbook"
-  | "jewelBox";
+  | "jewelBox"
+  | "velvet"
+  | "centrepiece";
 export type BridalLayoutId =
   | "classic"
   | "editorial"
@@ -67,7 +75,9 @@ export type BridalLayoutId =
   | "ribbon"
   | "minimalCta"
   | "arch"
-  | "invitation";
+  | "invitation"
+  | "medallion"
+  | "cinema";
 export type BenefitsLayoutId =
   | "inline"
   | "cards"
@@ -80,7 +90,9 @@ export type BenefitsLayoutId =
   | "marquee"
   | "stackedList"
   | "medallions"
-  | "framed";
+  | "framed"
+  | "velvet"
+  | "tags";
 export type ReviewsLayoutId =
   | "grid"
   | "carousel"
@@ -93,7 +105,9 @@ export type ReviewsLayoutId =
   | "avatar"
   | "highlight"
   | "velvet"
-  | "bubbles";
+  | "bubbles"
+  | "notes"
+  | "summary";
 export type SocialGalleryLayoutId =
   | "grid"
   | "carousel"
@@ -106,7 +120,9 @@ export type SocialGalleryLayoutId =
   | "filmstrip"
   | "pinned"
   | "polaroid"
-  | "arches";
+  | "arches"
+  | "petals"
+  | "goldFrames";
 
 export interface LayoutTemplate {
   hero: HeroLayoutId;
@@ -239,6 +255,20 @@ export const HERO_LAYOUTS: LayoutVariantOption<HeroLayoutId>[] = [
       "Centered headline above three arched photos, the middle one raised -- a boutique window display.",
     spec: "Add 3+ photos in Admin → Hero Carousel to fill all three arches -- with fewer, photos repeat. Photo: 900×1200px (3:4 portrait) or larger.",
   },
+  {
+    id: "cameo",
+    name: "Midnight Cameo",
+    description:
+      "Dark, dramatic hero with the photo in a glowing gold-ringed oval, like a cameo pendant.",
+    spec: "Photo: 1000×1250px (4:5 portrait) or larger, with the face or jewellery near the centre. Set in Admin → Settings → Homepage Hero Image, or add 2+ in Admin → Hero Carousel to auto-scroll between them.",
+  },
+  {
+    id: "collage",
+    name: "Photo Collage",
+    description:
+      "One tall photo and two smaller ones arranged beside the headline.",
+    spec: "Add 3+ photos in Admin → Hero Carousel to fill the collage -- with fewer, photos repeat. Photo: 1000×1250px (4:5 portrait) or larger.",
+  },
 ];
 
 export const PROMO_BANNER_LAYOUTS: LayoutVariantOption<PromoBannerLayoutId>[] =
@@ -346,6 +376,20 @@ export const PROMO_BANNER_LAYOUTS: LayoutVariantOption<PromoBannerLayoutId>[] =
         "A light gift-voucher card with a tear-off edge -- makes a promo code stand out.",
       spec: "Banner Image: 800×600px or larger, optional. Edit each banner in Admin → Promo Banners.",
     },
+    {
+      id: "cameo",
+      name: "Cameo Oval",
+      description:
+        "A light banner with the photo in a gold-ringed oval beside the offer.",
+      spec: "Banner Image: 800×1000px (4:5 portrait) or larger. Edit each banner in Admin → Promo Banners.",
+    },
+    {
+      id: "glass",
+      name: "Frosted Glass",
+      description:
+        "Your photo across the whole banner with the offer on a frosted glass card.",
+      spec: "Banner Image or Background Image: 1920×800px (landscape) or larger. Edit each banner in Admin → Promo Banners.",
+    },
 ];
 
 export const CATEGORY_LAYOUTS: LayoutVariantOption<CategoryLayoutId>[] = [
@@ -432,6 +476,20 @@ export const CATEGORY_LAYOUTS: LayoutVariantOption<CategoryLayoutId>[] = [
       "Large, wide and small photo tiles fitted together with no gaps, names overlaid.",
     spec: "Photos: 900×900px (square) or larger. Edit each category's photo in Admin → Categories.",
   },
+  {
+    id: "panels",
+    name: "Sliding Panels",
+    description:
+      "Tall side-by-side panels that widen as you hover. On phones they swipe sideways.",
+    spec: "Photos: 900×1200px (3:4 portrait) or larger, with the piece near the centre. Edit each category's photo in Admin → Categories.",
+  },
+  {
+    id: "plaques",
+    name: "Gold Plaques",
+    description:
+      "Each photo with a small gold-edged name plate overlapping its lower edge.",
+    spec: "Photos: 800×1000px (4:5 portrait) or larger. Edit each category's photo in Admin → Categories.",
+  },
 ];
 
 export const PRODUCT_LAYOUTS: LayoutVariantOption<ProductLayoutId>[] = [
@@ -511,6 +569,20 @@ export const PRODUCT_LAYOUTS: LayoutVariantOption<ProductLayoutId>[] = [
     name: "Jewel Box",
     description:
       "A gold-bordered display case: one large hero piece beside a sliding row of the rest.",
+    spec: "Uses your product photos as-is (3:4 portrait, already set per product). No extra setup for this layout.",
+  },
+  {
+    id: "velvet",
+    name: "Velvet Case",
+    description:
+      "A sliding row of products on a rich dark panel in the theme's deep colour. Keeps the quick add-to-cart buttons.",
+    spec: "Uses your product photos as-is (3:4 portrait, already set per product). No extra setup for this layout.",
+  },
+  {
+    id: "centrepiece",
+    name: "Centrepiece",
+    description:
+      "One large piece in the middle with smaller products on both sides. Smaller products keep quick add-to-cart.",
     spec: "Uses your product photos as-is (3:4 portrait, already set per product). No extra setup for this layout.",
   },
 ];
@@ -595,6 +667,20 @@ export const BRIDAL_LAYOUTS: LayoutVariantOption<BridalLayoutId>[] = [
       "A light shaadi-card with a double gold border, laid over your bridal photo.",
     spec: "Photo: 1920×1200px (landscape) or larger -- shown softly behind the card. Edit in Admin → Settings → Bridal Collection Banner Image.",
   },
+  {
+    id: "medallion",
+    name: "Royal Medallion",
+    description:
+      "Centered bridal text beneath a large round photo with triple gold rings.",
+    spec: "Photo: 1000×1000px (square) or larger, with the face near the centre. Edit in Admin → Settings → Bridal Collection Banner Image.",
+  },
+  {
+    id: "cinema",
+    name: "Cinema Wide",
+    description:
+      "A wide film-style photo with a gold-edged text card overlapping its lower edge.",
+    spec: "Photo: 1920×1000px (landscape) or larger. Edit in Admin → Settings → Bridal Collection Banner Image.",
+  },
 ];
 
 export const BENEFITS_LAYOUTS: LayoutVariantOption<BenefitsLayoutId>[] = [
@@ -673,6 +759,20 @@ export const BENEFITS_LAYOUTS: LayoutVariantOption<BenefitsLayoutId>[] = [
     name: "Gold Frame",
     description:
       "All four benefits inside one elegant double gold border.",
+    spec: "No photos used -- icon + text only.",
+  },
+  {
+    id: "velvet",
+    name: "Velvet Band",
+    description:
+      "A rich dark panel with the benefits divided by fine gold lines.",
+    spec: "No photos used -- icon + text only.",
+  },
+  {
+    id: "tags",
+    name: "Jewellery Tags",
+    description:
+      "Each benefit on a hanging jewellery price tag with a gold eyelet.",
     spec: "No photos used -- icon + text only.",
   },
 ];
@@ -756,6 +856,20 @@ export const REVIEWS_LAYOUTS: LayoutVariantOption<ReviewsLayoutId>[] = [
       "Each review in a soft speech bubble with the customer's initial beneath.",
     spec: "No photos used -- text only, pulled from your approved reviews.",
   },
+  {
+    id: "notes",
+    name: "Thank-You Notes",
+    description:
+      "Reviews as gold-edged thank-you cards in elegant italic writing.",
+    spec: "No photos used -- text only, pulled from your approved reviews.",
+  },
+  {
+    id: "summary",
+    name: "Rating Summary",
+    description:
+      "Your average rating on a large dark card beside a two-column wall of reviews.",
+    spec: "No photos used -- text only, pulled from your approved reviews.",
+  },
 ];
 
 export const SOCIAL_GALLERY_LAYOUTS: LayoutVariantOption<SocialGalleryLayoutId>[] =
@@ -837,6 +951,20 @@ export const SOCIAL_GALLERY_LAYOUTS: LayoutVariantOption<SocialGalleryLayoutId>[
       description:
         "Photos in tall arches, every second one set lower for a gentle rhythm.",
       spec: "Photos: 450×600px (3:4 portrait) or larger; squares are cropped at the sides. Edit in Admin → Follow Our Style.",
+    },
+    {
+      id: "petals",
+      name: "Petal Mosaic",
+      description:
+        "Photos with soft petal-shaped corners that alternate from tile to tile.",
+      spec: "Photos: 450×450px (square) or larger. Edit in Admin → Follow Our Style.",
+    },
+    {
+      id: "goldFrames",
+      name: "Gold Picture Frames",
+      description:
+        "Photos matted in white and hung in fine double gold frames.",
+      spec: "Photos: 450×560px (4:5 portrait) or larger; squares are cropped at the sides. Edit in Admin → Follow Our Style.",
     },
   ];
 

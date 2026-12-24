@@ -79,6 +79,12 @@ export function HeroSection({
   if (layout === "triptych") {
     return <HeroTriptych imageUrl={imageUrl} imageAlt={imageAlt} images={images} />;
   }
+  if (layout === "cameo") {
+    return <HeroCameo imageUrl={imageUrl} imageAlt={imageAlt} images={images} />;
+  }
+  if (layout === "collage") {
+    return <HeroCollage imageUrl={imageUrl} imageAlt={imageAlt} images={images} />;
+  }
   return (
     <HeroClassic
       imageUrl={imageUrl}
@@ -994,6 +1000,138 @@ function HeroTriptych({ imageUrl, imageAlt, images = [] }: HeroVariantProps) {
           <TrustBadges className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-4" />
         </Container>
       </div>
+    </section>
+  );
+}
+
+/** Dark hero with the photo in a gold-ringed oval. */
+function HeroCameo({ imageUrl, imageAlt, images = [] }: HeroVariantProps) {
+  return (
+    <section className="relative flex items-center overflow-hidden bg-primary lg:min-h-[85vh]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_75%,color-mix(in_oklab,var(--color-gold)_45%,transparent),transparent_55%)] lg:bg-[radial-gradient(circle_at_25%_50%,color-mix(in_oklab,var(--color-gold)_45%,transparent),transparent_50%)]"
+      />
+
+      <Container className="relative grid grid-cols-1 items-center gap-12 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div className="flex flex-col items-center gap-5 text-center lg:order-2 lg:items-start lg:text-left animate-fade-rise-in">
+          <HeroEyebrow className="text-white" />
+
+          <Heading variant="display" as="h1" className="max-w-md text-white">
+            Jewellery That <em className="italic">Completes</em> Your Story
+          </Heading>
+
+          <Text variant="bodyLg" className="max-w-md text-white/85">
+            Discover elegant artificial jewellery and fashion accessories
+            designed to make every moment beautiful.
+          </Text>
+
+          <HeroCtaButtons light className="flex flex-col gap-3 sm:flex-row" />
+
+          <TrustBadges
+            light
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2 lg:justify-start"
+          />
+        </div>
+
+        <div className="flex justify-center p-6 lg:order-1 animate-fade-rise-in-delayed">
+          <div className="relative w-full max-w-[15rem] sm:max-w-xs lg:max-w-sm">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-[50%] border-2 border-gold"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-[50%] border border-white/30"
+            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[50%] bg-beige shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)]">
+              <HeroImageCarousel
+                images={images}
+                fallbackUrl={imageUrl || heroImage}
+                fallbackAlt={imageAlt || defaultImageAlt}
+                sizes="(max-width: 640px) 240px, (max-width: 1024px) 320px, 384px"
+              />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** One tall photo and two smaller ones beside the text. Each tile holds one
+ * still photo; photos repeat when fewer than three are set, with a different
+ * crop so they don't look identical. */
+function HeroCollage({ imageUrl, imageAlt, images = [] }: HeroVariantProps) {
+  const tiles = [
+    {
+      shape: "row-span-2 rounded-tl-[5rem] rounded-br-[5rem] rounded-tr-xl rounded-bl-xl",
+      position: "[object-position:50%_20%]",
+    },
+    {
+      shape: "rounded-xl rounded-tr-[5rem]",
+      position: "[object-position:30%_30%]",
+    },
+    {
+      shape: "rounded-xl rounded-br-[5rem]",
+      position: "[object-position:70%_60%]",
+    },
+  ];
+
+  return (
+    <section className="relative flex items-center overflow-hidden bg-secondary lg:min-h-[85vh]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,color-mix(in_oklab,var(--color-gold)_16%,transparent),transparent_50%)]"
+      />
+
+      <Container className="relative grid grid-cols-1 items-center gap-10 py-10 sm:py-14 lg:grid-cols-[5fr_6fr] lg:gap-14 lg:py-16">
+        <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left animate-fade-rise-in">
+          <HeroEyebrow />
+
+          <Heading variant="display" as="h1" className="max-w-md">
+            Jewellery That <em className="italic text-gold">Completes</em> Your
+            Story
+          </Heading>
+
+          <Text variant="bodyLg" className="max-w-md text-muted">
+            Discover elegant artificial jewellery and fashion accessories
+            designed to make every moment beautiful.
+          </Text>
+
+          <HeroCtaButtons className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row" />
+
+          <TrustBadges className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2 lg:justify-start" />
+        </div>
+
+        <div className="mx-auto grid aspect-[6/5] w-full max-w-2xl grid-cols-[3fr_2fr] grid-rows-2 gap-3 sm:gap-4 animate-fade-rise-in-delayed">
+          {tiles.map(({ shape, position }, index) => {
+            const image =
+              images.length > 0 ? images[index % images.length] : undefined;
+            return (
+              <div
+                key={shape}
+                className={cn(
+                  "relative overflow-hidden bg-beige shadow-lg",
+                  shape,
+                )}
+              >
+                <HeroImageCarousel
+                  images={image ? [image] : []}
+                  fallbackUrl={imageUrl || heroImage}
+                  fallbackAlt={imageAlt || defaultImageAlt}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 1024px) 60vw, 400px"
+                      : "(max-width: 1024px) 40vw, 270px"
+                  }
+                  imageClassName={position}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </Container>
     </section>
   );
 }

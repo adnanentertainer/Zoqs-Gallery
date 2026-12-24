@@ -260,6 +260,63 @@ export function SocialGallery({ posts, layout = "grid" }: SocialGalleryProps) {
         </div>
       )}
 
+      {layout === "petals" && (
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
+          {posts.map((post, index) => (
+            <a
+              key={post.id}
+              href={post.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View this look on Instagram"
+              className={cn(
+                "group relative block aspect-square overflow-hidden bg-beige transition-all duration-500 hover:rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 motion-reduce:transition-none",
+                index % 2 === 0
+                  ? "rounded-br-[4rem] rounded-tl-[4rem]"
+                  : "rounded-bl-[4rem] rounded-tr-[4rem]",
+              )}
+            >
+              <Image
+                src={post.image}
+                alt={post.alt}
+                fill
+                loading="lazy"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
+      )}
+
+      {layout === "goldFrames" && (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
+          {posts.map((post) => (
+            <a
+              key={post.id}
+              href={post.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View this look on Instagram"
+              className="group block border-2 border-gold bg-white p-1 shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            >
+              <span className="block border border-gold/50 p-2.5">
+                <span className="relative block aspect-[4/5] overflow-hidden bg-beige">
+                  <Image
+                    src={post.image}
+                    alt={post.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
       <div className="mt-8 flex justify-center sm:mt-10">
         <a
           href={siteConfig.socialLinks.instagram}

@@ -273,3 +273,70 @@ export function CategoryCardArch({ category, className }: CategoryCardProps) {
     </Link>
   );
 }
+
+/** Tall panel for the "panels" category layout -- a fixed width inside a
+ * swipeable row on small screens, widening on hover/focus from `lg` up. */
+export function CategoryCardPanel({ category }: CategoryCardProps) {
+  return (
+    <Link
+      href={`/category/${category.slug}`}
+      className="group relative flex h-80 w-[62%] shrink-0 snap-start overflow-hidden rounded-3xl bg-beige shadow-sm transition-all duration-500 ease-out hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold motion-reduce:transition-none sm:h-96 sm:w-[38%] lg:h-[28rem] lg:w-0 lg:min-w-0 lg:shrink lg:grow lg:basis-0 lg:hover:grow-[2.5] lg:focus-visible:grow-[2.5]"
+    >
+      <Image
+        src={category.image}
+        alt={category.name}
+        fill
+        sizes="(max-width: 640px) 62vw, (max-width: 1024px) 38vw, 420px"
+        loading="lazy"
+        className="object-cover"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 via-50% to-transparent"
+      />
+      <span className="relative mt-auto flex w-full min-w-0 flex-col gap-1 p-4 text-white lg:p-5">
+        <span className="font-heading text-lg font-semibold leading-tight">
+          {category.name}
+        </span>
+        <span className="font-body text-xs text-white/85">
+          {category.productCount} Products
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/** Portrait photo with a gold-edged name plate over its lower edge -- used
+ * by the "plaques" category layout. */
+export function CategoryCardPlaque({ category, className }: CategoryCardProps) {
+  return (
+    <Link
+      href={`/category/${category.slug}`}
+      className={cn(
+        "group flex flex-col items-center rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        className,
+      )}
+    >
+      <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl bg-beige shadow-sm transition-shadow duration-300 group-hover:shadow-xl">
+        <Image
+          src={category.image}
+          alt={category.name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+          loading="lazy"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </span>
+      <span className="relative -mt-8 block w-[86%] bg-white p-1 shadow-md">
+        <span className="flex flex-col gap-0.5 border border-gold px-1.5 py-2.5 transition-colors duration-300 group-hover:bg-gold/10 sm:px-3">
+          <span className="font-heading text-sm font-semibold leading-tight text-primary sm:text-base">
+            {category.name}
+          </span>
+          <span className="font-body text-xs text-muted">
+            {category.productCount} Products
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}

@@ -238,6 +238,58 @@ export async function ReviewsSection({
         </div>
       )}
 
+      {layout === "notes" && (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((review) => (
+            <ReviewLink key={review.id} review={review} className="rounded-sm">
+              <figure className="h-full bg-secondary p-2 shadow-md transition-transform duration-300 hover:-translate-y-1">
+                <div className="flex h-full flex-col items-center gap-4 border border-gold/70 px-5 py-8 text-center">
+                  <Quote
+                    className="h-7 w-7 text-gold"
+                    aria-hidden="true"
+                    fill="currentColor"
+                  />
+                  <blockquote className="flex-1 font-heading text-base italic leading-relaxed text-primary">
+                    &ldquo;{review.reviewText}&rdquo;
+                  </blockquote>
+                  <RatingStars rating={review.rating} />
+                  <figcaption className="flex w-full flex-col gap-0.5">
+                    <span className="font-heading text-sm font-semibold text-primary">
+                      {review.customerName}
+                    </span>
+                    <span className="truncate font-body text-xs text-muted">
+                      {review.purchasedProduct}
+                    </span>
+                  </figcaption>
+                </div>
+              </figure>
+            </ReviewLink>
+          ))}
+        </div>
+      )}
+
+      {layout === "summary" && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_2fr]">
+          <div className="flex flex-col items-center justify-center gap-4 rounded-3xl bg-primary bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--color-gold)_45%,transparent),transparent_65%)] px-6 py-10 text-center text-white">
+            <span className="font-heading text-7xl font-semibold leading-none">
+              {averageRating.toFixed(1)}
+            </span>
+            <RatingStars
+              rating={averageRating}
+              starClassName="h-6 w-6 brightness-150"
+            />
+            <span className="max-w-[14rem] font-body text-sm text-white/85">
+              The average rating from the customer reviews shown here
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {testimonials.map((review) => (
+              <ReviewCard key={review.id} review={review} compact />
+            ))}
+          </div>
+        </div>
+      )}
+
       {layout === "highlight" && (
         <div className="flex flex-col gap-10">
           <div className="mx-auto flex flex-col items-center gap-2 rounded-2xl bg-primary px-8 py-6 text-center text-white">

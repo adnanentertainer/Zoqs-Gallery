@@ -8,6 +8,8 @@ import {
   CategoryCardCircle,
   CategoryCardListRow,
   CategoryCardMinimal,
+  CategoryCardPanel,
+  CategoryCardPlaque,
   CategoryCardTile,
   CategorySpotlightCard,
 } from "@/components/home/CategoryCard";
@@ -57,6 +59,8 @@ export function CategorySection({
       {layout === "quad" && <CategoryQuad categories={categories} />}
       {layout === "arches" && <CategoryArches categories={categories} />}
       {layout === "bento" && <CategoryBento categories={categories} />}
+      {layout === "panels" && <CategoryPanels categories={categories} />}
+      {layout === "plaques" && <CategoryPlaques categories={categories} />}
       {layout === "grid" && <CategoryGrid categories={categories} />}
     </Section>
   );
@@ -327,6 +331,30 @@ function CategoryBento({ categories }: { categories: Category[] }) {
           category={category}
           aspectClassName=""
           className={cn("h-full", bentoSpan(index, categories.length))}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CategoryPanels({ categories }: { categories: Category[] }) {
+  return (
+    <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:overflow-visible lg:pb-0">
+      {categories.map((category) => (
+        <CategoryCardPanel key={category.id} category={category} />
+      ))}
+    </div>
+  );
+}
+
+function CategoryPlaques({ categories }: { categories: Category[] }) {
+  return (
+    <div className="flex flex-wrap justify-center gap-x-4 gap-y-8 sm:gap-x-6 lg:gap-y-10">
+      {categories.map((category) => (
+        <CategoryCardPlaque
+          key={category.id}
+          category={category}
+          className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.125rem)]"
         />
       ))}
     </div>

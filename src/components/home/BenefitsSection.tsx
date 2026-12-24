@@ -2,6 +2,7 @@ import { Banknote, Gem, ShieldCheck, Truck } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { cn } from "@/lib/utils";
 import type { BenefitsLayoutId } from "@/types/layoutTemplate";
 
 interface Benefit {
@@ -180,6 +181,61 @@ export function BenefitsSection({ layout = "inline" }: BenefitsSectionProps) {
             >
               <Icon className="h-8 w-8 text-gold" strokeWidth={1.5} aria-hidden="true" />
               <div className="flex flex-col gap-0.5">
+                <span className="font-heading text-base font-semibold text-primary">
+                  {title}
+                </span>
+                <span className="font-body text-sm text-muted">
+                  {description}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {layout === "velvet" && (
+        <div className="overflow-hidden rounded-3xl bg-primary bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--color-gold)_40%,transparent),transparent_65%)] shadow-xl">
+          <div className="grid grid-cols-2 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, description }, index) => (
+              <div
+                key={title}
+                className={cn(
+                  "flex flex-col items-center gap-3 border-gold/50 px-3 py-8 text-center sm:px-6 sm:py-10",
+                  index % 2 === 1 && "border-l",
+                  index >= 2 && "border-t lg:border-t-0",
+                  index === 2 && "lg:border-l",
+                )}
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold bg-white/10 text-white">
+                  <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <span className="font-heading text-base font-semibold text-white">
+                  {title}
+                </span>
+                <span className="font-body text-sm text-white/80">
+                  {description}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {layout === "tags" && (
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {benefits.map(({ icon: Icon, title, description }) => (
+            <div key={title} className="flex flex-col items-center">
+              <span aria-hidden="true" className="h-7 w-px bg-gold" />
+              <div className="flex w-full flex-1 flex-col items-center gap-3 rounded-b-2xl bg-white px-3 pb-7 pt-4 text-center shadow-md [clip-path:polygon(22%_0,78%_0,100%_2.75rem,100%_100%,0_100%,0_2.75rem)] sm:px-5">
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 rounded-full border-[3px] border-gold bg-secondary"
+                />
+                <Icon
+                  className="mt-3 h-8 w-8 text-gold"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
                 <span className="font-heading text-base font-semibold text-primary">
                   {title}
                 </span>
