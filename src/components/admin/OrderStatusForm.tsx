@@ -121,6 +121,12 @@ export function OrderStatusForm({
           </select>
         </div>
       </div>
+      {nextStatus === "cancelled" && status !== "cancelled" && (
+        <p className="font-body text-sm text-muted">
+          Saving puts this order&apos;s items back in stock. If a piece came
+          back damaged, record it under Inventory afterwards.
+        </p>
+      )}
       <Button
         type="button"
         variant="primary"

@@ -1,3 +1,5 @@
+import { revalidateTag } from "next/cache";
+import { CACHE_TAGS } from "@/lib/cache/tags";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/requireAdmin";
 import { mapOrderRow } from "@/lib/supabase/mappers";
@@ -134,9 +136,17 @@ export async function updateOrderStatus(
   if (Object.keys(updates).length === 0) return {};
 
   const supabase = await getSupabaseServerClient();
+  const { data: previous } = await supabase
+    .from("orders")
+    .select("status")
+    .eq("id", id)
+    .maybeSingle();
   const { error } = await supabase.from("orders").update(updates).eq("id", id);
 
   if (error) {
+    // Raised by sync_stock_with_order_cancellation() when a cancelled order
+    // is reopened but its pieces have since been sold.
+    if (error.code === "P0001") return { error: error.message };
     // 23514 = Postgres check_violation -- the
     // orders_cod_requires_whatsapp_confirmation constraint, since that's the
     // only check constraint an admin update can hit.
@@ -148,6 +158,14 @@ export async function updateOrderStatus(
     }
     console.error("[adminOrderService.updateOrderStatus] failed:", error);
     return { error: "Unable to update this order right now." };
+  }
+
+  // Cancelling (or reopening) an order moves its stock in the database, so a
+  // sold-out product may be available again.
+  const wasCancelled = previous?.status === "cancelled";
+  if (updates.status && wasCancelled !== (updates.status === "cancelled")) {
+    revalidateTag(CACHE_TAGS.products, { expire: 0 });
+    revalidateTag(CACHE_TAGS.socialPosts, { expire: 0 });
   }
   return {};
 }

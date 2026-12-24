@@ -500,6 +500,7 @@ export interface Database {
           shipping_country: string;
           customer_notes: string | null;
           whatsapp_confirmed_at: string | null;
+          stock_restored_at: string | null;
           promo_code: string | null;
           promo_code_id: string | null;
           discount_type: string | null;
