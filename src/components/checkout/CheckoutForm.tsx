@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { AuthMessage } from "@/components/auth";
 import { EmptyState } from "@/components/product";
 import {
   ShippingAddressForm,
@@ -22,7 +21,7 @@ import { getVariantImage, getVariantSummaryLabel } from "@/lib/cart";
 import { trackInitiateCheckout } from "@/lib/metaPixel";
 import { consumePendingPromoCode } from "@/lib/pendingPromo";
 import { siteConfig } from "@/constants/site";
-import { placeOrder } from "@/app/checkout/actions";
+import { placeOrder, type PlaceOrderResult } from "@/app/checkout/actions";
 import {
   validateAddressLine1,
   validateCheckoutEmail,
@@ -42,6 +41,15 @@ import { calculateSaleDiscount, isSaleActive } from "@/lib/checkout/sale";
 import type { PaymentMethod, ShippingAddress } from "@/types/order";
 import type { BlessedFridayOffer } from "@/types/blessedFridayOffer";
 import type { SaleOffer } from "@/types/saleOffer";
+
+/** The fields handleSubmit() can reject, in the order they appear. */
+const VALIDATED_FIELDS = [
+  "fullName",
+  "email",
+  "phone",
+  "addressLine1",
+  "city",
+] as const;
 
 interface CheckoutFormProps {
   initialShipping: Pick<ShippingAddress, "fullName" | "email" | "phone">;
@@ -151,8 +159,13 @@ export function CheckoutForm({
     : undefined;
   const effectivePromoCode = useAutoDiscount ? null : appliedPromo?.code;
 
+  const fieldErrorHint = Object.values(errors).some(Boolean)
+    ? "Please fix the highlighted fields above."
+    : undefined;
+
   function updateField(field: keyof ShippingAddress, value: string) {
     setShipping((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => ({ ...prev, [field]: undefined }));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -178,12 +191,24 @@ export function CheckoutForm({
 
     const hasFieldErrors = Object.values(nextErrors).some(Boolean);
     if (hasFieldErrors || nextPaymentError || notesError || !paymentMethod) {
+      // Place Order sits far below the address fields, so take the customer
+      // to the first one that needs fixing.
+      const firstInvalid = VALIDATED_FIELDS.find((name) => nextErrors[name]);
+      const input =
+        firstInvalid && event.currentTarget.elements.namedItem(firstInvalid);
+      if (input instanceof HTMLElement) {
+        input.scrollIntoView({ block: "center" });
+        input.focus({ preventScroll: true });
+      }
       return;
     }
 
     setIsSubmitting(true);
     setFormError(null);
 
+    // placeOrder() returns its own errors; it only rejects when the request
+    // itself fails, e.g. the connection drops. The order may still have been
+    // created by then, so the message must not simply say to try again.
     const result = await placeOrder({
       items: cart.lineItems.map((item) => ({
         productSlug: item.productSlug,
@@ -194,7 +219,12 @@ export function CheckoutForm({
       shipping,
       customerNotes,
       promoCode: appliedPromo?.code,
-    });
+    }).catch(
+      (): PlaceOrderResult => ({
+        error:
+          "The connection dropped before we could confirm your order. Please message us on WhatsApp to check it before trying again.",
+      }),
+    );
 
     if (result.error || !result.orderNumber) {
       setIsSubmitting(false);
@@ -224,8 +254,6 @@ export function CheckoutForm({
     >
       <CartWhatsAppButton />
       <div className="flex flex-col gap-8 lg:col-span-2">
-        {formError && <AuthMessage variant="error" message={formError} />}
-
         <section className="flex flex-col gap-4 rounded-sm border border-beige p-6">
           <h2 className="font-heading text-lg font-semibold text-primary">
             Shipping Address
@@ -277,6 +305,8 @@ export function CheckoutForm({
             paymentMethod={paymentMethod}
             isSubmitting={isSubmitting}
             disabled={false}
+            error={formError}
+            fieldErrorHint={fieldErrorHint}
           />
         </div>
       </div>
@@ -322,6 +352,8 @@ export function CheckoutForm({
             paymentMethod={paymentMethod}
             isSubmitting={isSubmitting}
             disabled={false}
+            error={formError}
+            fieldErrorHint={fieldErrorHint}
           />
         </div>
       </div>
