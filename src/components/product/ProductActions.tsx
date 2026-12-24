@@ -255,7 +255,7 @@ export function ProductActions({ product }: ProductActionsProps) {
       <div
         aria-hidden={!showStickyBar}
         className={cn(
-          "fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-beige bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgba(31,31,31,0.08)] backdrop-blur transition-transform duration-200 motion-reduce:transition-none lg:hidden",
+          "fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-beige bg-white/95 px-4 py-3 max-[359px]:gap-2 max-[359px]:px-3 shadow-[0_-4px_16px_rgba(31,31,31,0.08)] backdrop-blur transition-transform duration-200 motion-reduce:transition-none lg:hidden",
           showStickyBar ? "translate-y-0" : "pointer-events-none translate-y-full",
         )}
       >
@@ -263,7 +263,7 @@ export function ProductActions({ product }: ProductActionsProps) {
           <span className="font-body text-[0.65rem] uppercase tracking-wide text-muted">
             Price
           </span>
-          <span className="font-heading text-lg font-semibold text-primary">
+          <span className="whitespace-nowrap font-heading text-lg font-semibold text-primary">
             {formatPrice(currentPrice)}
           </span>
         </div>
@@ -271,7 +271,7 @@ export function ProductActions({ product }: ProductActionsProps) {
           type="button"
           variant="outline-gold"
           size="md"
-          className="flex-1"
+          className="flex-1 whitespace-nowrap px-2! max-[359px]:px-1! max-[359px]:text-xs!"
           tabIndex={showStickyBar ? 0 : -1}
           onClick={handleAddToCart}
           isLoading={cartStatus === "loading"}
@@ -283,7 +283,7 @@ export function ProductActions({ product }: ProductActionsProps) {
           type="button"
           variant="gold"
           size="md"
-          className="flex-1"
+          className="flex-1 whitespace-nowrap px-2! max-[359px]:px-1! max-[359px]:text-xs!"
           tabIndex={showStickyBar ? 0 : -1}
           onClick={handleBuyNow}
           disabled={!canPurchase}
