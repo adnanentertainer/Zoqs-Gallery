@@ -41,6 +41,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Each homepage product section shows only its first few products; its
+// "View All" link leads to the page with the rest.
+const HOME_SECTION_PRODUCT_LIMIT = 8;
+
 // Each section below Suspends independently on only the data it needs,
 // instead of the whole page blocking on the single slowest of ~11
 // independent Supabase-backed fetches (the previous single `Promise.all`
@@ -199,7 +203,7 @@ async function WeddingResolved({
           id="wedding-collection"
           title="Wedding Season Favourites"
           subtitle="Hand-picked jewellery for your wedding celebrations"
-          products={weddingPicks.slice(0, 8)}
+          products={weddingPicks.slice(0, HOME_SECTION_PRODUCT_LIMIT)}
           viewAllLabel="View Wedding Collection"
           viewAllHref="/wedding-collection"
           background="cream"
@@ -245,7 +249,7 @@ async function NewArrivalsResolved({
         id="new-arrivals"
         title="New Arrivals"
         subtitle="Fresh styles, just added to the collection."
-        products={newArrivals}
+        products={newArrivals.slice(0, HOME_SECTION_PRODUCT_LIMIT)}
         viewAllLabel="View All New Arrivals"
         viewAllHref="/new-arrivals"
         layout={layoutTemplate.products}
@@ -270,7 +274,7 @@ async function BestSellersResolved({
       <ProductSection
         title="Best Sellers"
         subtitle="Loved and worn again and again by ZOQ's Gallery customers."
-        products={bestSellers}
+        products={bestSellers.slice(0, HOME_SECTION_PRODUCT_LIMIT)}
         viewAllLabel="View All Best Sellers"
         viewAllHref="/best-sellers"
         background="cream"
