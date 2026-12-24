@@ -13,7 +13,7 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
-import { searchProducts } from "@/lib/products";
+import { searchProducts } from "@/lib/productSearch";
 import { trackSearch } from "@/lib/metaPixel";
 import {
   recentSearchesStore,
