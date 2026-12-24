@@ -596,6 +596,99 @@ function SlideMinimalText({ banner }: { banner: PromoBanner }) {
   );
 }
 
+/** Royal Arch: text left, photo rising from the bottom edge inside an arch. */
+function SlideArch({ banner }: { banner: PromoBanner }) {
+  const photo = banner.bannerImageUrl || banner.backgroundImageUrl;
+  return (
+    <div className="relative overflow-hidden bg-primary">
+      <RadialGradientBackdrop />
+      <div className="relative mx-auto flex w-full max-w-6xl items-end justify-between gap-4 px-4 sm:gap-10 sm:px-14 lg:px-16">
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-2 self-center pb-10 pt-6 sm:gap-3 sm:py-12">
+          <PromoTextLabel text={banner.promoText} />
+          <h2 className="font-heading text-xl font-semibold text-white sm:text-3xl lg:text-4xl">
+            {banner.title}
+          </h2>
+          {banner.subtitle && (
+            <p className="max-w-md font-body text-xs text-white/85 sm:text-base">
+              {banner.subtitle}
+            </p>
+          )}
+          <PromoCodeBadge code={banner.promoCode} />
+          <div className="mt-1">
+            <CtaButton banner={banner} size="md" />
+          </div>
+        </div>
+        {photo && (
+          <div className="w-[clamp(116px,32vw,270px)] shrink-0 pt-5 sm:pt-7">
+            <div className="rounded-t-[10rem] border border-b-0 border-white/40 p-1.5 pb-0 sm:p-2.5 sm:pb-0">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[10rem] bg-white/10">
+                <Image
+                  src={photo}
+                  alt=""
+                  fill
+                  sizes="(max-width: 840px) 32vw, 270px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Gift Voucher: a light card with a perforated, notched tear-off edge
+ * between the photo (or a plain gold stub) and the offer. */
+function SlideVoucher({ banner }: { banner: PromoBanner }) {
+  const photo = banner.bannerImageUrl || banner.backgroundImageUrl;
+  return (
+    <div className="relative overflow-hidden bg-primary px-4 pb-10 pt-6 sm:px-16 sm:pb-12 sm:pt-8">
+      <RadialGradientBackdrop />
+      <div className="relative mx-auto flex w-full max-w-4xl overflow-hidden rounded-2xl bg-secondary shadow-[0_20px_45px_-15px_rgba(0,0,0,0.5)]">
+        <div className="relative w-[30%] shrink-0 bg-gold sm:w-[34%]">
+          {photo ? (
+            <Image
+              src={photo}
+              alt=""
+              fill
+              sizes="(max-width: 896px) 34vw, 306px"
+              className="object-cover"
+            />
+          ) : (
+            <span className="absolute inset-0 flex items-center justify-center">
+              <Tag className="h-10 w-10 text-white/80" aria-hidden="true" />
+            </span>
+          )}
+        </div>
+        <div className="relative flex min-w-0 flex-1 flex-col items-start justify-center gap-2 border-l-2 border-dashed border-gold/50 py-6 pl-5 pr-4 sm:gap-3 sm:py-9 sm:pl-10 sm:pr-8">
+          <span
+            aria-hidden="true"
+            className="absolute -left-[13px] -top-3 h-6 w-6 rounded-full bg-primary"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-3 -left-[13px] h-6 w-6 rounded-full bg-primary"
+          />
+          <PromoTextLabel text={banner.promoText} light={false} />
+          <h2 className="font-heading text-xl font-semibold text-primary sm:text-3xl">
+            {banner.title}
+          </h2>
+          {banner.subtitle && (
+            <p className="max-w-md font-body text-xs text-muted sm:text-base">
+              {banner.subtitle}
+            </p>
+          )}
+          <PromoCodeBadge code={banner.promoCode} light={false} />
+          <div className="mt-1">
+            <CtaButton banner={banner} size="md" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Slide({
   banner,
   layout,
@@ -628,6 +721,10 @@ function Slide({
       return <SlideLayered banner={banner} />;
     case "minimalText":
       return <SlideMinimalText banner={banner} />;
+    case "arch":
+      return <SlideArch banner={banner} />;
+    case "voucher":
+      return <SlideVoucher banner={banner} />;
     default:
       return <SlideClassic banner={banner} />;
   }

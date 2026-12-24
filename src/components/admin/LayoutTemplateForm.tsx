@@ -343,6 +343,37 @@ function VariantCard<Id extends string>({
  * theme-aware utility classes (bg-beige/bg-gold/bg-primary) so the preview
  * always matches whatever color theme happens to be active. */
 function HeroPreview({ id }: { id: HeroLayoutId }) {
+  if (id === "arch") {
+    return (
+      <div className="flex aspect-[16/11] w-full items-center gap-3 rounded-xl bg-secondary p-3">
+        <div className="flex flex-1 flex-col gap-1.5">
+          <div className="h-1.5 w-10 rounded-full bg-gold" />
+          <div className="h-2 w-16 rounded-full bg-primary/70" />
+          <div className="mt-1 h-3.5 w-12 rounded-full bg-gold" />
+        </div>
+        <div className="mr-6 aspect-[3/4] h-full rounded-b-md rounded-t-full border border-gold p-1">
+          <div className="h-full w-full rounded-b-sm rounded-t-full bg-gold/30" />
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "triptych") {
+    return (
+      <div className="flex aspect-[16/11] w-full flex-col items-center justify-between gap-2 overflow-hidden rounded-xl bg-secondary p-3 pb-0">
+        <div className="flex flex-col items-center gap-1.5">
+          <div className="h-2 w-24 rounded-full bg-primary/70" />
+          <div className="h-3 w-12 rounded-full bg-gold" />
+        </div>
+        <div className="flex h-3/5 items-end gap-2">
+          <div className="h-3/4 w-10 rounded-t-full bg-beige ring-1 ring-gold/40" />
+          <div className="h-full w-10 rounded-t-full bg-gold/40 ring-1 ring-gold" />
+          <div className="h-3/4 w-10 rounded-t-full bg-beige ring-1 ring-gold/40" />
+        </div>
+      </div>
+    );
+  }
+
   if (id === "centered") {
     return (
       <div className="flex aspect-[16/11] w-full flex-col items-center justify-center gap-2 rounded-xl bg-secondary p-4">
@@ -419,6 +450,36 @@ function HeroPreview({ id }: { id: HeroLayoutId }) {
 }
 
 function PromoBannerPreview({ id }: { id: PromoBannerLayoutId }) {
+  if (id === "arch") {
+    return (
+      <div className="flex aspect-[16/6] w-full items-end gap-3 overflow-hidden rounded-xl bg-primary px-3 pt-2">
+        <div className="flex flex-1 flex-col gap-1.5 self-center">
+          <div className="h-1.5 w-10 rounded-full bg-gold" />
+          <div className="h-2 w-16 rounded-full bg-white/90" />
+          <div className="mt-1 h-3.5 w-12 rounded-full bg-gold" />
+        </div>
+        <div className="mr-6 h-full w-14 rounded-t-full border border-b-0 border-white/40 p-1 pb-0">
+          <div className="h-full w-full rounded-t-full bg-white/20" />
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "voucher") {
+    return (
+      <div className="flex aspect-[16/6] w-full rounded-xl bg-primary p-3">
+        <div className="flex w-full overflow-hidden rounded-lg bg-secondary">
+          <div className="w-1/3 bg-gold/50" />
+          <div className="flex flex-1 flex-col justify-center gap-1 border-l-2 border-dashed border-gold/60 pl-3">
+            <div className="h-1.5 w-10 rounded-full bg-gold" />
+          <div className="h-2 w-16 rounded-full bg-primary/70" />
+          <div className="mt-1 h-3.5 w-12 rounded-full bg-gold" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (id === "splitReverse") {
     return (
       <div className="flex aspect-[16/6] w-full items-center gap-3 rounded-xl bg-primary p-3">
@@ -514,6 +575,32 @@ function PromoBannerPreview({ id }: { id: PromoBannerLayoutId }) {
 }
 
 function CategoryPreview({ id }: { id: CategoryLayoutId }) {
+  if (id === "arches") {
+    return (
+      <div className="flex aspect-[16/8] w-full items-center justify-center gap-3 rounded-xl bg-secondary p-3">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div
+            key={index}
+            className="h-full min-w-0 max-w-10 flex-1 rounded-b-md rounded-t-full border border-gold/60 p-0.5"
+          >
+            <div className="h-full w-full rounded-b-sm rounded-t-full bg-beige" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === "bento") {
+    return (
+      <div className="grid aspect-[16/8] w-full grid-cols-4 grid-rows-2 gap-1.5 rounded-xl bg-secondary p-3">
+        <div className="col-span-2 row-span-2 rounded-md bg-gold/40" />
+        <div className="rounded-md bg-beige" />
+        <div className="rounded-md bg-beige" />
+        <div className="col-span-2 rounded-md bg-gold/20" />
+      </div>
+    );
+  }
+
   if (id === "row") {
     return (
       <div className="flex aspect-[16/8] w-full gap-2 rounded-xl bg-secondary p-3">
@@ -591,6 +678,41 @@ function CategoryPreview({ id }: { id: CategoryLayoutId }) {
 }
 
 function ProductPreview({ id }: { id: ProductLayoutId }) {
+  if (id === "lookbook") {
+    return (
+      <div className="grid aspect-[16/9] w-full grid-cols-4 gap-2 rounded-xl bg-secondary p-3">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div
+            key={index}
+            className="flex flex-col justify-end gap-1 rounded-lg bg-gradient-to-t from-primary/80 to-beige p-1.5"
+          >
+            <div className="h-1 w-3/4 rounded-full bg-white/90" />
+            <div className="h-1 w-1/2 rounded-full bg-white/60" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === "jewelBox") {
+    return (
+      <div className="flex aspect-[16/9] w-full rounded-xl bg-secondary p-3">
+        <div className="flex w-full gap-2 overflow-hidden rounded-lg border border-gold bg-white p-2">
+          <div className="w-2/5 shrink-0 rounded-md bg-gold/40" />
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div
+              key={index}
+              className="flex w-1/4 shrink-0 flex-col justify-center gap-1"
+            >
+              <div className="aspect-[3/4] w-full rounded-md bg-beige" />
+              <div className="h-1 w-3/4 rounded-full bg-muted/40" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (id === "carousel") {
     return (
       <div className="flex aspect-[16/9] w-full gap-2 overflow-hidden rounded-xl bg-secondary p-3">
@@ -666,6 +788,35 @@ function ProductPreview({ id }: { id: ProductLayoutId }) {
 }
 
 function BridalPreview({ id }: { id: BridalLayoutId }) {
+  if (id === "arch") {
+    return (
+      <div className="flex aspect-[16/9] w-full items-center gap-3 rounded-xl bg-primary p-3">
+        <div className="flex flex-1 flex-col gap-1.5">
+          <div className="h-1.5 w-10 rounded-full bg-gold" />
+          <div className="h-2 w-16 rounded-full bg-white/90" />
+          <div className="mt-1 h-3.5 w-12 rounded-full bg-gold" />
+        </div>
+        <div className="mr-6 aspect-[3/4] h-full rounded-b-md rounded-t-full border border-gold p-1">
+          <div className="h-full w-full rounded-b-sm rounded-t-full bg-white/20" />
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "invitation") {
+    return (
+      <div className="flex aspect-[16/9] w-full items-center justify-center rounded-xl bg-primary p-3">
+        <div className="h-full w-3/5 bg-secondary p-1.5">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1 border border-gold">
+            <div className="h-1.5 w-10 rounded-full bg-gold" />
+          <div className="h-2 w-16 rounded-full bg-primary/70" />
+          <div className="mt-1 h-3.5 w-12 rounded-full bg-gold" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (id === "editorial") {
     return (
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-primary">
@@ -728,6 +879,40 @@ function BridalPreview({ id }: { id: BridalLayoutId }) {
 }
 
 function BenefitsPreview({ id }: { id: BenefitsLayoutId }) {
+  if (id === "medallions") {
+    return (
+      <div className="relative flex aspect-[16/7] w-full items-center justify-around rounded-xl bg-secondary p-3">
+        <div className="absolute inset-x-8 top-1/2 h-px bg-gold/50" />
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div
+            key={index}
+            className="relative h-9 w-9 rounded-full border border-gold bg-secondary p-1"
+          >
+            <div className="h-full w-full rounded-full bg-gold" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === "framed") {
+    return (
+      <div className="flex aspect-[16/7] w-full rounded-xl bg-secondary p-3">
+        <div className="grid w-full grid-cols-4 divide-x divide-gold/40 rounded-lg border border-gold bg-white">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div
+              key={index}
+              className="flex flex-col items-center justify-center gap-1.5"
+            >
+              <div className="h-4 w-4 rounded-full bg-gold/40" />
+              <div className="h-1 w-8 rounded-full bg-muted/40" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (id === "cards") {
     return (
       <div className="grid aspect-[16/7] w-full grid-cols-4 gap-2 rounded-xl bg-secondary p-3">
@@ -798,6 +983,44 @@ function BenefitsPreview({ id }: { id: BenefitsLayoutId }) {
 }
 
 function ReviewsPreview({ id }: { id: ReviewsLayoutId }) {
+  if (id === "velvet") {
+    return (
+      <div className="flex aspect-[16/9] w-full rounded-xl bg-secondary p-3">
+        <div className="grid w-full grid-cols-3 gap-2 rounded-lg bg-primary p-2.5">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div
+              key={index}
+              className="flex flex-col gap-1.5 rounded-md border border-white/20 bg-white/10 p-2"
+            >
+              <div className="h-1.5 w-3/4 rounded-full bg-gold" />
+              <div className="h-1 w-full rounded-full bg-white/60" />
+              <div className="h-1 w-1/2 rounded-full bg-white/60" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "bubbles") {
+    return (
+      <div className="grid aspect-[16/9] w-full grid-cols-3 gap-2 rounded-xl border border-beige bg-white p-3">
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className="flex flex-col gap-2">
+            <div className="flex-1 rounded-xl bg-beige p-2">
+              <div className="h-1 w-full rounded-full bg-muted/40" />
+              <div className="mt-1 h-1 w-1/2 rounded-full bg-muted/40" />
+            </div>
+            <div className="flex items-center gap-1.5">
+              <div className="h-4 w-4 rounded-full bg-gold" />
+              <div className="h-1 w-6 rounded-full bg-muted/40" />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   if (id === "carousel") {
     return (
       <div className="flex aspect-[16/9] w-full gap-2 overflow-hidden rounded-xl bg-secondary p-3">
@@ -888,6 +1111,34 @@ function ReviewsPreview({ id }: { id: ReviewsLayoutId }) {
 }
 
 function SocialGalleryPreview({ id }: { id: SocialGalleryLayoutId }) {
+  if (id === "polaroid") {
+    return (
+      <div className="flex aspect-[16/6] w-full items-center justify-around rounded-xl bg-secondary p-3">
+        {["-rotate-6", "rotate-3", "-rotate-2", "rotate-6"].map((tilt) => (
+          <div key={tilt} className={cn("bg-white p-1 pb-3 shadow-md", tilt)}>
+            <div className="h-9 w-9 bg-gold/30" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (id === "arches") {
+    return (
+      <div className="flex aspect-[16/6] w-full justify-center gap-2 rounded-xl bg-secondary p-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div
+            key={index}
+            className={cn(
+              "h-4/5 w-8 rounded-b-md rounded-t-full bg-gold/30 ring-1 ring-gold/40",
+              index % 2 === 1 && "translate-y-2",
+            )}
+          />
+        ))}
+      </div>
+    );
+  }
+
   if (id === "carousel") {
     return (
       <div className="flex aspect-[16/6] w-full gap-2 overflow-hidden rounded-xl bg-secondary p-3">

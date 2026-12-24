@@ -34,6 +34,8 @@ export function BridalSection({
   if (layout === "diagonal") return <BridalDiagonal imageUrl={imageUrl} />;
   if (layout === "ribbon") return <BridalRibbon imageUrl={imageUrl} />;
   if (layout === "minimalCta") return <BridalMinimalCta />;
+  if (layout === "arch") return <BridalArch imageUrl={imageUrl} />;
+  if (layout === "invitation") return <BridalInvitation imageUrl={imageUrl} />;
   return <BridalClassic imageUrl={imageUrl} />;
 }
 
@@ -375,5 +377,102 @@ function BridalMinimalCta() {
         </Link>
       </Container>
     </section>
+  );
+}
+
+function BridalArch({ imageUrl }: { imageUrl?: string }) {
+  return (
+    <section className="relative overflow-hidden bg-primary text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,color-mix(in_oklab,var(--color-gold)_30%,transparent),transparent_50%)]"
+      />
+      <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+        <div className="order-2 flex flex-col items-center gap-5 text-center lg:order-1 lg:items-start lg:text-left">
+          <BridalCopy />
+        </div>
+        <div className="order-1 flex justify-center px-4 lg:order-2">
+          <div className="relative w-full max-w-[17rem] sm:max-w-xs lg:max-w-sm">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-b-3xl rounded-t-[14rem] border border-gold"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-5 rounded-b-[2rem] rounded-t-[15rem] border border-gold/40"
+            />
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-b-2xl rounded-t-[13rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)]">
+              <Image
+                src={imageUrl || bridalBannerImage}
+                alt={defaultBridalImageAlt}
+                fill
+                loading="lazy"
+                sizes="(max-width: 640px) 272px, 384px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function BridalInvitation({ imageUrl }: { imageUrl?: string }) {
+  return (
+    <section className="relative flex items-center justify-center overflow-hidden bg-primary">
+      <Image
+        src={imageUrl || bridalBannerImage}
+        alt=""
+        fill
+        loading="lazy"
+        sizes="100vw"
+        className="object-cover opacity-45 [object-position:50%_20%] lg:opacity-75"
+      />
+      <Container className="relative flex justify-center py-14 sm:py-20 lg:justify-start lg:py-24">
+        <div className="w-full max-w-xl rounded-sm bg-secondary p-2.5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.65)] sm:p-3.5">
+          <div className="border border-gold p-1">
+            <div className="flex flex-col items-center gap-5 border border-gold/40 px-5 py-10 text-center sm:px-12 sm:py-14">
+              <InvitationDivider />
+              <span className="font-body text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+                Bridal Collection
+              </span>
+              <Heading
+                variant="h2"
+                as="h2"
+                className="font-normal italic text-primary"
+              >
+                Made for Your Most Beautiful Moments
+              </Heading>
+              <Text variant="body" className="max-w-sm text-muted">
+                Discover elegant bridal jewellery designed for unforgettable
+                celebrations.
+              </Text>
+              <Link
+                href="/category/bridal-jewellery"
+                className={buttonVariants("gold", "md", "group mt-1")}
+              >
+                Explore Bridal
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+              <InvitationDivider />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function InvitationDivider() {
+  return (
+    <span aria-hidden="true" className="flex items-center gap-3">
+      <span className="h-px w-12 bg-gold/60 sm:w-20" />
+      <span className="h-2 w-2 rotate-45 border border-gold" />
+      <span className="h-px w-12 bg-gold/60 sm:w-20" />
+    </span>
   );
 }

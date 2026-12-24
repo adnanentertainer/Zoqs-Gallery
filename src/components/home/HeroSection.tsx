@@ -73,6 +73,12 @@ export function HeroSection({
   if (layout === "overlay") {
     return <HeroOverlay imageUrl={imageUrl} imageAlt={imageAlt} images={images} />;
   }
+  if (layout === "arch") {
+    return <HeroArch imageUrl={imageUrl} imageAlt={imageAlt} images={images} />;
+  }
+  if (layout === "triptych") {
+    return <HeroTriptych imageUrl={imageUrl} imageAlt={imageAlt} images={images} />;
+  }
   return (
     <HeroClassic
       imageUrl={imageUrl}
@@ -858,6 +864,136 @@ function HeroOverlay({ imageUrl, imageAlt, images = [] }: HeroVariantProps) {
           />
         </div>
       </Container>
+    </section>
+  );
+}
+
+/** Palace-arch photo beside the text. One photo block at every width: under
+ * the text on mobile, to its right on desktop. */
+function HeroArch({ imageUrl, imageAlt, images = [] }: HeroVariantProps) {
+  return (
+    <section className="relative flex items-center overflow-hidden bg-secondary lg:min-h-[85vh]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,color-mix(in_oklab,var(--color-gold)_16%,transparent),transparent_50%)]"
+      />
+
+      <Container className="relative grid grid-cols-1 items-center gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left animate-fade-rise-in">
+          <HeroEyebrow />
+
+          <Heading variant="display" as="h1" className="max-w-md">
+            Jewellery That <em className="italic text-gold">Completes</em> Your
+            Story
+          </Heading>
+
+          <Text variant="bodyLg" className="max-w-md text-muted">
+            Discover elegant artificial jewellery and fashion accessories
+            designed to make every moment beautiful.
+          </Text>
+
+          <HeroCtaButtons className="flex flex-col gap-3 sm:flex-row" />
+
+          <TrustBadges className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pt-2 lg:justify-start" />
+        </div>
+
+        <div className="flex justify-center px-4 pt-4 animate-fade-rise-in-delayed">
+          <div className="relative w-full max-w-[17rem] sm:max-w-xs lg:max-w-md">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-b-3xl rounded-t-[16rem] border border-gold/50"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-5 rounded-b-[2rem] rounded-t-[17rem] border border-gold/20"
+            />
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-b-2xl rounded-t-[15rem] bg-beige shadow-[0_25px_60px_-15px_rgba(31,31,31,0.35)]">
+              <HeroImageCarousel
+                images={images}
+                fallbackUrl={imageUrl || heroImage}
+                fallbackAlt={imageAlt || defaultImageAlt}
+                sizes="(max-width: 640px) 272px, (max-width: 1024px) 320px, 448px"
+              />
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** Three arched photos under a centered headline, the middle one raised.
+ * Each arch holds one still photo; photos repeat when fewer than three are
+ * set, with a different crop so they don't look identical. */
+function HeroTriptych({ imageUrl, imageAlt, images = [] }: HeroVariantProps) {
+  const arches = [
+    { slide: 1, position: "[object-position:30%_30%]" },
+    { slide: 0, position: "[object-position:50%_20%]" },
+    { slide: 2, position: "[object-position:70%_40%]" },
+  ];
+
+  return (
+    <section className="relative overflow-hidden bg-secondary">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,color-mix(in_oklab,var(--color-gold)_16%,transparent),transparent_50%)]"
+      />
+
+      <Container className="relative flex flex-col items-center gap-10 pt-10 text-center sm:pt-14 lg:pt-16">
+        <div className="flex flex-col items-center gap-5 animate-fade-rise-in">
+          <HeroEyebrow />
+
+          <Heading variant="display" as="h1" className="max-w-3xl">
+            Jewellery That <em className="italic text-gold">Completes</em> Your
+            Story
+          </Heading>
+
+          <Text variant="bodyLg" className="max-w-xl text-muted">
+            Discover elegant artificial jewellery and fashion accessories
+            designed to make every moment beautiful.
+          </Text>
+
+          <HeroCtaButtons className="flex flex-col gap-3 pt-1 sm:flex-row" />
+        </div>
+
+        <div className="grid w-full max-w-4xl grid-cols-3 items-end gap-3 sm:gap-6 animate-fade-rise-in-delayed">
+          {arches.map(({ slide, position }) => {
+            const image =
+              images.length > 0 ? images[slide % images.length] : undefined;
+            const isCentre = slide === 0;
+            return (
+              <div
+                key={slide}
+                className={cn(
+                  "rounded-t-[12rem] border border-b-0 border-gold/50 p-1.5 pb-0 sm:p-2.5 sm:pb-0",
+                  isCentre ? "order-2" : slide === 1 ? "order-1" : "order-3",
+                )}
+              >
+                <div
+                  className={cn(
+                    "relative w-full overflow-hidden rounded-t-[12rem] bg-beige",
+                    isCentre ? "aspect-[3/5]" : "aspect-[3/4]",
+                  )}
+                >
+                  <HeroImageCarousel
+                    images={image ? [image] : []}
+                    fallbackUrl={imageUrl || heroImage}
+                    fallbackAlt={imageAlt || defaultImageAlt}
+                    sizes="(max-width: 896px) 33vw, 280px"
+                    imageClassName={position}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </Container>
+
+      <div className="relative border-t border-gold/40 bg-white/60">
+        <Container>
+          <TrustBadges className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-4" />
+        </Container>
+      </div>
     </section>
   );
 }

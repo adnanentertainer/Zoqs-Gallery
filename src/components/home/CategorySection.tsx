@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import {
   CategoryCard,
+  CategoryCardArch,
   CategoryCardCircle,
   CategoryCardListRow,
   CategoryCardMinimal,
@@ -54,6 +55,8 @@ export function CategorySection({
       {layout === "banner" && <CategoryBanner categories={categories} />}
       {layout === "numbered" && <CategoryNumbered categories={categories} />}
       {layout === "quad" && <CategoryQuad categories={categories} />}
+      {layout === "arches" && <CategoryArches categories={categories} />}
+      {layout === "bento" && <CategoryBento categories={categories} />}
       {layout === "grid" && <CategoryGrid categories={categories} />}
     </Section>
   );
@@ -281,6 +284,49 @@ function CategoryQuad({ categories }: { categories: Category[] }) {
           key={category.id}
           category={category}
           className="aspect-square"
+        />
+      ))}
+    </div>
+  );
+}
+
+function CategoryArches({ categories }: { categories: Category[] }) {
+  return (
+    <div className="flex flex-wrap justify-center gap-x-4 gap-y-8 sm:gap-x-6 lg:gap-x-8 lg:gap-y-10">
+      {categories.map((category) => (
+        <CategoryCardArch
+          key={category.id}
+          category={category}
+          className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.5rem)]"
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Tile spans for the "bento" layout. Every full group of four fills its
+ * rows exactly (one 2x2, two small, one wide), and the leftover tiles at the
+ * end are widened to fill the last row, so any number of categories leaves
+ * no holes on either the 2-column or 4-column grid. */
+function bentoSpan(index: number, total: number): string {
+  const leftover = total % 4;
+  if (index < total - leftover) {
+    return ["col-span-2 row-span-2", "", "", "col-span-2"][index % 4];
+  }
+  if (leftover === 1) return "col-span-2 lg:col-span-4";
+  if (leftover === 2) return "lg:col-span-2";
+  return index === total - leftover ? "col-span-2" : "";
+}
+
+function CategoryBento({ categories }: { categories: Category[] }) {
+  return (
+    <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:auto-rows-[15rem] lg:grid-cols-4">
+      {categories.map((category, index) => (
+        <CategoryCardTile
+          key={category.id}
+          category={category}
+          aspectClassName=""
+          className={cn("h-full", bentoSpan(index, categories.length))}
         />
       ))}
     </div>

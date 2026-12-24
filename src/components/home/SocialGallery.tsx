@@ -6,6 +6,15 @@ import { siteConfig } from "@/constants/site";
 import type { SocialPost } from "@/types";
 import type { SocialGalleryLayoutId } from "@/types/layoutTemplate";
 
+const POLAROID_TILTS = [
+  "-rotate-3",
+  "rotate-2",
+  "-rotate-1",
+  "rotate-3",
+  "-rotate-2",
+  "rotate-1",
+];
+
 interface SocialGalleryProps {
   posts: SocialPost[];
   /** Which of the admin-selected layout variants to render -- see
@@ -192,6 +201,62 @@ export function SocialGallery({ posts, layout = "grid" }: SocialGalleryProps) {
               <SocialTile key={post.id} post={post} />
             ))}
           </div>
+        </div>
+      )}
+
+      {layout === "polaroid" && (
+        <div className="grid grid-cols-2 gap-4 px-2 py-2 sm:grid-cols-3 sm:gap-6 lg:grid-cols-6">
+          {posts.map((post, index) => (
+            <a
+              key={post.id}
+              href={post.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View this look on Instagram"
+              className={cn(
+                "group block rounded-sm bg-white p-2 pb-9 shadow-[0_8px_24px_-8px_rgba(31,31,31,0.35)] ring-1 ring-black/5 transition-transform duration-300 hover:rotate-0 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-reduce:transition-none",
+                POLAROID_TILTS[index % POLAROID_TILTS.length],
+              )}
+            >
+              <span className="relative block aspect-square overflow-hidden bg-beige">
+                <Image
+                  src={post.image}
+                  alt={post.alt}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+                  className="object-cover"
+                />
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {layout === "arches" && (
+        <div className="grid grid-cols-2 gap-3 pb-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+          {posts.map((post, index) => (
+            <a
+              key={post.id}
+              href={post.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View this look on Instagram"
+              className={cn(
+                "group relative block aspect-[3/4] overflow-hidden rounded-b-2xl rounded-t-[10rem] bg-beige ring-1 ring-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+                index % 2 === 1 && "translate-y-6",
+              )}
+            >
+              <Image
+                src={post.image}
+                alt={post.alt}
+                fill
+                loading="lazy"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </a>
+          ))}
         </div>
       )}
 

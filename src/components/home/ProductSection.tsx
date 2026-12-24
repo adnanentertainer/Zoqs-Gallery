@@ -6,6 +6,7 @@ import { Heading, Text } from "@/components/ui/Typography";
 import { RatingStars } from "@/components/shared/RatingStars";
 import { ProductCard } from "@/components/product/ProductCard";
 import { cn, formatPrice } from "@/lib/utils";
+import { isInStock } from "@/lib/products";
 import type { Product } from "@/types";
 import type { ProductLayoutId } from "@/types/layoutTemplate";
 
@@ -169,6 +170,32 @@ export function ProductSection({
         </div>
       )}
 
+      {layout === "lookbook" && (
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          {products.map((product) => (
+            <ProductLookbookTile key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+
+      {layout === "jewelBox" && products[0] && (
+        <div className="rounded-3xl border border-gold/50 bg-white p-1.5 shadow-sm sm:p-2">
+          <div className="flex flex-col gap-6 rounded-[1.1rem] border border-gold/25 bg-[radial-gradient(circle_at_20%_0%,color-mix(in_oklab,var(--color-gold)_14%,transparent),transparent_60%)] p-4 sm:p-6 lg:flex-row lg:gap-8 lg:p-8">
+            <ProductJewelBoxFeature product={products[0]} />
+            <div className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-4 overflow-x-auto pb-2 pt-1">
+              {products.slice(1).map((product) => (
+                <div
+                  key={product.id}
+                  className="w-[62%] shrink-0 snap-start sm:w-[38%]"
+                >
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="mt-10 flex justify-center sm:hidden">
         <Link
           href={viewAllHref}
@@ -315,6 +342,82 @@ function ProductWideCard({ product }: { product: Product }) {
           {formatPrice(product.price)}
         </span>
       </div>
+    </Link>
+  );
+}
+
+/** Tall photo with the name and price overlaid -- used by the "lookbook"
+ * product layout. */
+function ProductLookbookTile({ product }: { product: Product }) {
+  const [primaryImage] = product.images;
+  return (
+    <Link
+      href={`/product/${product.slug}`}
+      className="group relative flex aspect-[3/4] w-full overflow-hidden rounded-2xl bg-beige shadow-sm transition-shadow duration-300 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+    >
+      <Image
+        src={primaryImage}
+        alt={product.name}
+        fill
+        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 300px"
+        loading="lazy"
+        className="object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/15 via-50% to-transparent"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute inset-2.5 rounded-xl border border-white/0 transition-colors duration-300 group-hover:border-white/60"
+      />
+      <span className="relative mt-auto flex w-full flex-col gap-1 p-4 sm:p-5">
+        <span className="line-clamp-2 font-heading text-sm font-semibold text-white sm:text-lg">
+          {product.name}
+        </span>
+        <span className="flex items-center justify-between gap-2 font-body text-sm font-semibold text-white">
+          {isInStock(product) ? formatPrice(product.price) : "Sold out"}
+          <ArrowRight
+            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+/** The large hero piece on the left of the "jewelBox" product layout. */
+function ProductJewelBoxFeature({ product }: { product: Product }) {
+  const [primaryImage] = product.images;
+  return (
+    <Link
+      href={`/product/${product.slug}`}
+      className="group flex flex-col items-center gap-3 rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 lg:w-[34%] lg:shrink-0"
+    >
+      <span className="relative block aspect-square w-full overflow-hidden rounded-2xl bg-beige shadow-md ring-1 ring-gold/40 lg:aspect-[4/5]">
+        <Image
+          src={primaryImage}
+          alt={product.name}
+          fill
+          sizes="(max-width: 1024px) 100vw, 400px"
+          loading="lazy"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </span>
+      <span className="line-clamp-2 font-heading text-lg font-semibold text-primary transition-colors group-hover:text-gold sm:text-xl">
+        {product.name}
+      </span>
+      <span className="font-body text-base font-semibold text-primary">
+        {isInStock(product) ? formatPrice(product.price) : "Sold out"}
+      </span>
+      <span className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.1em] text-gold">
+        View This Piece
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      </span>
     </Link>
   );
 }

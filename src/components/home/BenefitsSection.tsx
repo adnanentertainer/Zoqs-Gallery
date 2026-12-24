@@ -192,6 +192,62 @@ export function BenefitsSection({ layout = "inline" }: BenefitsSectionProps) {
         </div>
       )}
 
+      {layout === "medallions" && (
+        <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+          <span
+            aria-hidden="true"
+            className="absolute left-[12.5%] right-[12.5%] top-10 hidden h-px bg-gold/40 lg:block"
+          />
+          {benefits.map(({ icon: Icon, title, description }) => (
+            <div
+              key={title}
+              className="relative flex flex-col items-center gap-4 text-center"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full border border-gold bg-secondary p-1.5">
+                <span className="flex h-full w-full items-center justify-center rounded-full bg-gold text-white shadow-md">
+                  <Icon className="h-7 w-7" strokeWidth={1.5} aria-hidden="true" />
+                </span>
+              </span>
+              <div className="flex max-w-[14rem] flex-col gap-1">
+                <span className="font-heading text-base font-semibold text-primary">
+                  {title}
+                </span>
+                <span className="font-body text-sm text-muted">
+                  {description}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {layout === "framed" && (
+        <div className="rounded-2xl border border-gold/60 bg-white p-1.5">
+          {/* The 1px gaps over a gold-tinted backing draw the dividing
+              lines, so they stay correct in both the 2- and 4-column grid. */}
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gold/25 bg-gold/25 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, description }) => (
+              <div
+                key={title}
+                className="flex flex-col items-center gap-3 bg-white px-3 py-7 text-center sm:px-6 sm:py-9"
+              >
+                <Icon
+                  className="h-8 w-8 text-gold"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                <span className="font-heading text-base font-semibold text-primary">
+                  {title}
+                </span>
+                <span className="font-body text-sm text-muted">
+                  {description}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {layout === "stackedList" && (
         <div className="mx-auto flex max-w-2xl flex-col divide-y divide-beige">
           {benefits.map(({ icon: Icon, title, description }) => (

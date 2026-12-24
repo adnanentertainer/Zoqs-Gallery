@@ -206,12 +206,14 @@ export function CategoryCardListRow({ category }: CategoryCardProps) {
 export function CategoryCardTile({
   category,
   className,
-}: CategoryCardProps & { className?: string }) {
+  aspectClassName = "aspect-[16/10]",
+}: CategoryCardProps) {
   return (
     <Link
       href={`/category/${category.slug}`}
       className={cn(
-        "group relative flex aspect-[16/10] w-full overflow-hidden rounded-xl bg-beige shadow-sm transition-all duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        "group relative flex w-full overflow-hidden rounded-xl bg-beige shadow-sm transition-all duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        aspectClassName,
         className,
       )}
     >
@@ -233,6 +235,41 @@ export function CategoryCardTile({
         </span>
         <ArrowRight className="h-4 w-4 text-white/90" aria-hidden="true" />
       </div>
+    </Link>
+  );
+}
+
+/** Tall palace-arch photo with a thin gold outline, name beneath -- used by
+ * the "arches" category layout. */
+export function CategoryCardArch({ category, className }: CategoryCardProps) {
+  return (
+    <Link
+      href={`/category/${category.slug}`}
+      className={cn(
+        "group flex flex-col items-center gap-3 rounded-2xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        className,
+      )}
+    >
+      <span className="block w-full rounded-b-2xl rounded-t-[12rem] border border-gold/40 p-1.5 transition-all duration-300 group-hover:border-gold group-hover:shadow-lg sm:p-2">
+        <span className="relative block aspect-[3/4] w-full overflow-hidden rounded-b-xl rounded-t-[12rem] bg-beige">
+          <Image
+            src={category.image}
+            alt={category.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+            loading="lazy"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </span>
+      </span>
+      <span className="flex flex-col gap-0.5">
+        <span className="font-heading text-base font-semibold text-primary transition-colors group-hover:text-gold sm:text-lg">
+          {category.name}
+        </span>
+        <span className="font-body text-xs text-muted">
+          {category.productCount} Products
+        </span>
+      </span>
     </Link>
   );
 }

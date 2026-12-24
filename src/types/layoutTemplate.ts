@@ -9,7 +9,9 @@ export type HeroLayoutId =
   | "frame"
   | "diagonal"
   | "duo"
-  | "overlay";
+  | "overlay"
+  | "arch"
+  | "triptych";
 export type PromoBannerLayoutId =
   | "classic"
   | "splitReverse"
@@ -23,7 +25,9 @@ export type PromoBannerLayoutId =
   | "marquee"
   | "frame"
   | "layered"
-  | "minimalText";
+  | "minimalText"
+  | "arch"
+  | "voucher";
 export type CategoryLayoutId =
   | "grid"
   | "row"
@@ -35,7 +39,9 @@ export type CategoryLayoutId =
   | "carousel"
   | "banner"
   | "numbered"
-  | "quad";
+  | "quad"
+  | "arches"
+  | "bento";
 export type ProductLayoutId =
   | "grid"
   | "carousel"
@@ -46,7 +52,9 @@ export type ProductLayoutId =
   | "list"
   | "spotlight"
   | "banner"
-  | "wide";
+  | "wide"
+  | "lookbook"
+  | "jewelBox";
 export type BridalLayoutId =
   | "classic"
   | "editorial"
@@ -57,7 +65,9 @@ export type BridalLayoutId =
   | "frame"
   | "diagonal"
   | "ribbon"
-  | "minimalCta";
+  | "minimalCta"
+  | "arch"
+  | "invitation";
 export type BenefitsLayoutId =
   | "inline"
   | "cards"
@@ -68,7 +78,9 @@ export type BenefitsLayoutId =
   | "minimalDivider"
   | "iconGrid"
   | "marquee"
-  | "stackedList";
+  | "stackedList"
+  | "medallions"
+  | "framed";
 export type ReviewsLayoutId =
   | "grid"
   | "carousel"
@@ -79,7 +91,9 @@ export type ReviewsLayoutId =
   | "quote"
   | "marquee"
   | "avatar"
-  | "highlight";
+  | "highlight"
+  | "velvet"
+  | "bubbles";
 export type SocialGalleryLayoutId =
   | "grid"
   | "carousel"
@@ -90,7 +104,9 @@ export type SocialGalleryLayoutId =
   | "storiesBar"
   | "quad"
   | "filmstrip"
-  | "pinned";
+  | "pinned"
+  | "polaroid"
+  | "arches";
 
 export interface LayoutTemplate {
   hero: HeroLayoutId;
@@ -209,6 +225,20 @@ export const HERO_LAYOUTS: LayoutVariantOption<HeroLayoutId>[] = [
       "Full-bleed photo with a translucent glass card centered over it.",
     spec: "Photo: 1920×1200px (landscape) or larger -- fills the full screen. Set in Admin → Settings → Homepage Hero Image, or add 2+ in Admin → Hero Carousel to auto-scroll between them.",
   },
+  {
+    id: "arch",
+    name: "Royal Arch",
+    description:
+      "Photo inside a tall palace arch with a fine gold outline, beside the headline.",
+    spec: "Photo: 900×1200px (3:4 portrait) or larger, with the face or jewellery near the centre. Set in Admin → Settings → Homepage Hero Image, or add 2+ in Admin → Hero Carousel to auto-scroll between them.",
+  },
+  {
+    id: "triptych",
+    name: "Arch Trio",
+    description:
+      "Centered headline above three arched photos, the middle one raised -- a boutique window display.",
+    spec: "Add 3+ photos in Admin → Hero Carousel to fill all three arches -- with fewer, photos repeat. Photo: 900×1200px (3:4 portrait) or larger.",
+  },
 ];
 
 export const PROMO_BANNER_LAYOUTS: LayoutVariantOption<PromoBannerLayoutId>[] =
@@ -302,7 +332,21 @@ export const PROMO_BANNER_LAYOUTS: LayoutVariantOption<PromoBannerLayoutId>[] =
         "The smallest footprint variant -- just a headline and a text link, no button or photo.",
       spec: "No photo needed -- text-only, ultra-compact layout.",
     },
-  ];
+      {
+      id: "arch",
+      name: "Royal Arch",
+      description:
+        "Text on the left, the photo rising from the bottom edge inside a gold-outlined arch.",
+      spec: "Banner Image: 600×800px (3:4 portrait) or larger. Edit each banner in Admin → Promo Banners.",
+    },
+    {
+      id: "voucher",
+      name: "Gift Voucher",
+      description:
+        "A light gift-voucher card with a tear-off edge -- makes a promo code stand out.",
+      spec: "Banner Image: 800×600px or larger, optional. Edit each banner in Admin → Promo Banners.",
+    },
+];
 
 export const CATEGORY_LAYOUTS: LayoutVariantOption<CategoryLayoutId>[] = [
   {
@@ -374,6 +418,20 @@ export const CATEGORY_LAYOUTS: LayoutVariantOption<CategoryLayoutId>[] = [
       "Exactly four large equal-size square tiles, a bigger showcase feel.",
     spec: "Photos: 800×800px (square) or larger -- only the first four categories are shown. Edit each category's photo in Admin → Categories.",
   },
+  {
+    id: "arches",
+    name: "Royal Arches",
+    description:
+      "Each category in a tall palace arch with a gold outline.",
+    spec: "Photos: 600×800px (3:4 portrait) or larger; squares are cropped at the sides. Edit each category's photo in Admin → Categories.",
+  },
+  {
+    id: "bento",
+    name: "Bento Mosaic",
+    description:
+      "Large, wide and small photo tiles fitted together with no gaps, names overlaid.",
+    spec: "Photos: 900×900px (square) or larger. Edit each category's photo in Admin → Categories.",
+  },
 ];
 
 export const PRODUCT_LAYOUTS: LayoutVariantOption<ProductLayoutId>[] = [
@@ -440,6 +498,20 @@ export const PRODUCT_LAYOUTS: LayoutVariantOption<ProductLayoutId>[] = [
     description:
       "Two columns of wide, landscape-oriented cards instead of the usual portrait grid.",
     spec: "Uses your product photos as-is (3:4 portrait, cropped wider). No extra setup for this layout.",
+  },
+  {
+    id: "lookbook",
+    name: "Lookbook",
+    description:
+      "Tall magazine-style photos with the name and price overlaid. No quick-add buttons -- shoppers open the product.",
+    spec: "Uses your product photos as-is (3:4 portrait, already set per product). No extra setup for this layout.",
+  },
+  {
+    id: "jewelBox",
+    name: "Jewel Box",
+    description:
+      "A gold-bordered display case: one large hero piece beside a sliding row of the rest.",
+    spec: "Uses your product photos as-is (3:4 portrait, already set per product). No extra setup for this layout.",
   },
 ];
 
@@ -509,6 +581,20 @@ export const BRIDAL_LAYOUTS: LayoutVariantOption<BridalLayoutId>[] = [
       "An even shorter single line -- headline and link inline, no button.",
     spec: "No photo -- ultra-compact text-only line.",
   },
+  {
+    id: "arch",
+    name: "Royal Arch",
+    description:
+      "Bridal photo inside a tall palace arch with a double gold outline, beside the text.",
+    spec: "Photo: 900×1200px (3:4 portrait) or larger. Edit in Admin → Settings → Bridal Collection Banner Image.",
+  },
+  {
+    id: "invitation",
+    name: "Wedding Invitation",
+    description:
+      "A light shaadi-card with a double gold border, laid over your bridal photo.",
+    spec: "Photo: 1920×1200px (landscape) or larger -- shown softly behind the card. Edit in Admin → Settings → Bridal Collection Banner Image.",
+  },
 ];
 
 export const BENEFITS_LAYOUTS: LayoutVariantOption<BenefitsLayoutId>[] = [
@@ -573,6 +659,20 @@ export const BENEFITS_LAYOUTS: LayoutVariantOption<BenefitsLayoutId>[] = [
     name: "Stacked List",
     description:
       "Full-width rows, icon and text left-aligned, stacked vertically.",
+    spec: "No photos used -- icon + text only.",
+  },
+  {
+    id: "medallions",
+    name: "Gold Medallions",
+    description:
+      "Icons in double-ring gold medallions, joined by a fine line.",
+    spec: "No photos used -- icon + text only.",
+  },
+  {
+    id: "framed",
+    name: "Gold Frame",
+    description:
+      "All four benefits inside one elegant double gold border.",
     spec: "No photos used -- icon + text only.",
   },
 ];
@@ -642,6 +742,20 @@ export const REVIEWS_LAYOUTS: LayoutVariantOption<ReviewsLayoutId>[] = [
       "A bold rating-stat banner on top, then the usual grid of reviews beneath it.",
     spec: "No photos used -- text only, pulled from your approved reviews.",
   },
+  {
+    id: "velvet",
+    name: "Velvet Showcase",
+    description:
+      "Reviews on a rich dark panel in the theme's deep colour, with gold details.",
+    spec: "No photos used -- text only, pulled from your approved reviews.",
+  },
+  {
+    id: "bubbles",
+    name: "Speech Bubbles",
+    description:
+      "Each review in a soft speech bubble with the customer's initial beneath.",
+    spec: "No photos used -- text only, pulled from your approved reviews.",
+  },
 ];
 
 export const SOCIAL_GALLERY_LAYOUTS: LayoutVariantOption<SocialGalleryLayoutId>[] =
@@ -709,6 +823,20 @@ export const SOCIAL_GALLERY_LAYOUTS: LayoutVariantOption<SocialGalleryLayoutId>[
       description:
         "One large pinned photo on the left spanning the full height of a smaller grid on the right.",
       spec: "The first photo looks best at 900×900px (square) or larger; the rest at 450×450px. Edit in Admin → Follow Our Style.",
+    },
+    {
+      id: "polaroid",
+      name: "Polaroid Wall",
+      description:
+        "White-framed prints at playful angles that straighten on hover.",
+      spec: "Photos: 450×450px (square) or larger. Edit in Admin → Follow Our Style.",
+    },
+    {
+      id: "arches",
+      name: "Arch Gallery",
+      description:
+        "Photos in tall arches, every second one set lower for a gentle rhythm.",
+      spec: "Photos: 450×600px (3:4 portrait) or larger; squares are cropped at the sides. Edit in Admin → Follow Our Style.",
     },
   ];
 

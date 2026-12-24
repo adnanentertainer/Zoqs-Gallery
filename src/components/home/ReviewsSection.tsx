@@ -5,6 +5,7 @@ import { RatingStars } from "@/components/shared/RatingStars";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 import { getFeaturedTestimonials } from "@/lib/services/reviewService";
+import type { ReactNode } from "react";
 import type { Testimonial } from "@/types";
 import type { ReviewsLayoutId } from "@/types/layoutTemplate";
 
@@ -168,6 +169,75 @@ export async function ReviewsSection({
         </div>
       )}
 
+      {layout === "velvet" && (
+        <div className="rounded-3xl bg-primary bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--color-gold)_35%,transparent),transparent_60%)] p-4 shadow-xl sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {testimonials.map((review) => (
+              <ReviewLink
+                key={review.id}
+                review={review}
+                className="rounded-2xl"
+              >
+                <figure className="flex h-full flex-col gap-4 rounded-2xl border border-white/20 bg-white/[0.07] p-6 transition-colors duration-300 hover:bg-white/[0.12]">
+                  <RatingStars
+                    rating={review.rating}
+                    starClassName="brightness-150"
+                  />
+                  <blockquote className="flex-1 font-heading text-base italic leading-relaxed text-white">
+                    &ldquo;{review.reviewText}&rdquo;
+                  </blockquote>
+                  <figcaption className="flex flex-col gap-0.5 border-t border-white/20 pt-4">
+                    <span className="font-body text-sm font-semibold text-white">
+                      {review.customerName}
+                    </span>
+                    <span className="truncate font-body text-xs text-white/75">
+                      {review.purchasedProduct}
+                    </span>
+                  </figcaption>
+                </figure>
+              </ReviewLink>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {layout === "bubbles" && (
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((review) => (
+            <ReviewLink key={review.id} review={review} className="rounded-3xl">
+              <figure className="flex h-full flex-col gap-5">
+                <div className="relative flex flex-1 flex-col gap-3 rounded-3xl bg-beige/60 p-6">
+                  <RatingStars rating={review.rating} />
+                  <blockquote className="font-body text-[0.95rem] leading-relaxed text-primary">
+                    &ldquo;{review.reviewText}&rdquo;
+                  </blockquote>
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-8 top-full h-4 w-5 bg-beige/60 [clip-path:polygon(0_0,100%_0,0_100%)]"
+                  />
+                </div>
+                <figcaption className="flex items-center gap-3 pl-4">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold font-heading text-base font-semibold text-white"
+                  >
+                    {review.customerName.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-heading text-sm font-semibold text-primary">
+                      {review.customerName}
+                    </span>
+                    <span className="truncate font-body text-xs text-muted">
+                      {review.purchasedProduct}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            </ReviewLink>
+          ))}
+        </div>
+      )}
+
       {layout === "highlight" && (
         <div className="flex flex-col gap-10">
           <div className="mx-auto flex flex-col items-center gap-2 rounded-2xl bg-primary px-8 py-6 text-center text-white">
@@ -280,6 +350,32 @@ function ReviewCard({
       aria-label={`See ${review.purchasedProduct}, reviewed by ${review.customerName}`}
     >
       {card}
+    </Link>
+  );
+}
+
+/** Links a review to the product it's about, when that product is known --
+ * the same behaviour ReviewCard has, for layouts that draw their own card. */
+function ReviewLink({
+  review,
+  className,
+  children,
+}: {
+  review: Testimonial;
+  className?: string;
+  children: ReactNode;
+}) {
+  if (!review.productSlug) return <>{children}</>;
+  return (
+    <Link
+      href={`/product/${review.productSlug}`}
+      className={cn(
+        "block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2",
+        className,
+      )}
+      aria-label={`See ${review.purchasedProduct}, reviewed by ${review.customerName}`}
+    >
+      {children}
     </Link>
   );
 }
