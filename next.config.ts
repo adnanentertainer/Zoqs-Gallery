@@ -40,11 +40,14 @@ const nextConfig: NextConfig = {
     ],
   },
   images: {
-    // Cloudinary and Supabase Storage already serve pre-sized/pre-optimized
-    // images, so routing them through Vercel's Image Optimization too is
-    // redundant re-processing that counts against the (tight, easy-to-blow-
-    // through-on-Hobby) image optimization quota for no real benefit.
-    unoptimized: true,
+    // Product photos are resized by Cloudinary itself (see the loader), not
+    // by Vercel's Image Optimization, so they never count against its quota.
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    // Each width is a separate Cloudinary transformation per photo, so these
+    // lists are deliberately shorter than Next's defaults.
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [160, 320, 480],
     remotePatterns: [
       {
         protocol: "https",
