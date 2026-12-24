@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ZoomIn } from "lucide-react";
+import { ProductPhoto } from "@/components/product/ProductPhoto";
 import { useProductVariantSelection } from "@/context/ProductVariantImageContext";
 import { cn } from "@/lib/utils";
 import type { ProductVariantGroup } from "@/types";
@@ -149,10 +150,9 @@ export function ProductGallery({
         }}
         className="group relative aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
       >
-        <Image
+        <ProductPhoto
           src={mainImage}
           alt={productName}
-          fill
           preload={activeIndex === 0}
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-contain transition-transform duration-300 ease-out"
