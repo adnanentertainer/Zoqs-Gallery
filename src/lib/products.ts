@@ -172,50 +172,6 @@ export function sortProducts(products: Product[], sortKey: SortKey): Product[] {
   }
 }
 
-/** Fields searchProducts() actually reads -- generic over this (rather than
- * the full Product) so callers that only have a lightweight summary (e.g.
- * SearchTrigger's quick-match overlay, which doesn't need full product
- * payloads with images/variants) can reuse the same matching logic. */
-interface SearchableProduct {
-  name: string;
-  categorySlug: string;
-  material: string;
-  occasion: string;
-  color: string;
-  tags: string[];
-}
-
-export function searchProducts<T extends SearchableProduct>(
-  products: T[],
-  rawQuery: string,
-): T[] {
-  const query = rawQuery.trim().toLowerCase();
-  if (!query) return [];
-
-  const nameMatches: T[] = [];
-  const otherMatches: T[] = [];
-
-  for (const product of products) {
-    const category = getCategoryBySlug(product.categorySlug);
-    const nameMatch = product.name.toLowerCase().includes(query);
-    const otherMatch =
-      nameMatch ||
-      (category?.name.toLowerCase().includes(query) ?? false) ||
-      product.material.toLowerCase().includes(query) ||
-      product.occasion.toLowerCase().includes(query) ||
-      product.color.toLowerCase().includes(query) ||
-      product.tags.some((tag) => tag.toLowerCase().includes(query));
-
-    if (nameMatch) {
-      nameMatches.push(product);
-    } else if (otherMatch) {
-      otherMatches.push(product);
-    }
-  }
-
-  return [...nameMatches, ...otherMatches];
-}
-
 function parseListParam(value: string | null): string[] {
   if (!value) return [];
   return value

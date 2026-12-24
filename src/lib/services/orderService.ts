@@ -49,6 +49,24 @@ export async function createOrder(
 ): Promise<CreateOrderResult> {
   const supabase = await getSupabaseServerClient();
 
+  // create_order() checks stock but not Admin's "Force Unavailable" switch,
+  // so a product switched off while already in someone's cart is caught here.
+  // If the lookup itself fails, the order goes ahead as before.
+  const { data: unavailable } = await supabase
+    .from("products")
+    .select("name")
+    .in(
+      "slug",
+      input.items.map((item) => item.productSlug),
+    )
+    .eq("force_unavailable", true);
+  if (unavailable && unavailable.length > 0) {
+    const names = unavailable.map((product) => product.name).join(", ");
+    throw new Error(
+      `${names} is no longer available. Please remove it from your cart to continue.`,
+    );
+  }
+
   const shippingPayload: ShippingPayload = {
     full_name: input.shipping.fullName,
     email: input.shipping.email,

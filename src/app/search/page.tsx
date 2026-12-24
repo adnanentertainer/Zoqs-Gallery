@@ -5,7 +5,7 @@ import { Heading, Text } from "@/components/ui/Typography";
 import { EmptyState, ProductResults } from "@/components/product";
 import { WhatsAppFloatingButton } from "@/components/shared/WhatsAppFloatingButton";
 import { getProducts } from "@/lib/services/productService";
-import { searchProducts } from "@/lib/products";
+import { searchProducts } from "@/lib/productSearch";
 
 function getQuery(
   resolved: Record<string, string | string[] | undefined>,

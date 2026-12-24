@@ -22,6 +22,7 @@ export function ProductWhatsAppButton({
     <WhatsAppFloatingButton
       message={message}
       ariaLabel={`Ask about ${product.name} on WhatsApp`}
+      raised
     />
   );
 }
