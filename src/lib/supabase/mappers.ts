@@ -216,6 +216,7 @@ export interface ProductRatingAggregate {
 function groupVariantRows(
   rows: ProductVariantRow[],
   basePrice: number,
+  forceUnavailable: boolean,
 ): ProductVariantGroup[] {
   const groups = new Map<string, ProductVariantGroup>();
 
@@ -228,6 +229,8 @@ function groupVariantRows(
       groups.set(row.option_type, group);
     }
 
+    const stock = forceUnavailable ? 0 : row.stock;
+
     group.options.push({
       value: row.option_value,
       label: row.option_value,
@@ -239,8 +242,8 @@ function groupVariantRows(
         row.price_adjustment != null
           ? basePrice + row.price_adjustment
           : undefined,
-      inStock: row.stock === 0 ? false : undefined,
-      stock: row.stock,
+      inStock: stock === 0 ? false : undefined,
+      stock,
       image: row.image_url ?? undefined,
     });
   }
@@ -258,7 +261,11 @@ export function mapProductRow(
   const sortedImages = [...images].sort(
     (a, b) => a.display_order - b.display_order,
   );
-  const variantGroups = groupVariantRows(variants, row.price);
+  const variantGroups = groupVariantRows(
+    variants,
+    row.price,
+    row.force_unavailable,
+  );
 
   return {
     id: row.id,
@@ -276,7 +283,10 @@ export function mapProductRow(
     isNew: row.is_new,
     isBestSeller: row.is_best_seller,
     isFeatured: row.is_featured,
-    stock: row.stock,
+    // Admin's "Force Unavailable" keeps a product listed but unsellable. The
+    // storefront decides that from stock alone, so it sees none; the real
+    // count stays untouched in the database.
+    stock: row.force_unavailable ? 0 : row.stock,
     material: (row.material ?? "Alloy") as ProductMaterial,
     color: (row.color ?? "Multicolor") as ProductColor,
     occasion: (row.occasion ?? "Everyday") as ProductOccasion,
