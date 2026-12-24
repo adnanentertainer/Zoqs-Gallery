@@ -135,3 +135,116 @@ body {
     animation: none;
   }
 }
+
+/* Jewel loader over a product photo that is still loading (ProductPhoto.tsx):
+   a fine ring of light turning around a softly glowing gem. It appears only
+   after a short wait, so photos that arrive quickly or come from the
+   browser's cache don't flash it. */
+@keyframes photo-loader-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes photo-loader-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes photo-loader-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes photo-loader-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.photo-loader {
+  position: relative;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 4px 18px rgb(31 31 31 / 0.1);
+  color: var(--color-gold);
+  animation: photo-loader-in 0.3s ease-out 0.2s both;
+}
+
+/* A faint full circle with a brighter arc that fades out along its tail.
+   The mask cuts the middle away, leaving only the thin ring. */
+.photo-loader-ring {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, currentColor 14%, transparent) 0%,
+    color-mix(in srgb, currentColor 14%, transparent) 35%,
+    currentColor 100%
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 1.5px)
+  );
+  animation: photo-loader-turn 1.2s linear infinite;
+}
+
+.photo-loader-gem {
+  height: 1rem;
+  width: 1rem;
+  animation: photo-loader-glow 1.8s ease-in-out infinite;
+}
+
+.photo-loader-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.45) 50%,
+    transparent 80%
+  );
+  animation: photo-loader-sweep 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-loader-ring {
+    animation-duration: 4s;
+  }
+
+  .photo-loader-gem {
+    animation: none;
+  }
+
+  .photo-loader-shimmer {
+    display: none;
+  }
+}
